@@ -112,11 +112,17 @@
     nav .wrap { padding-left:16px !important; padding-right:16px !important; }
     .head a { min-height:44px; display:inline-flex; align-items:center; }
     .search { order:3; flex-basis:100%; }
-    /* nav: wraps instead of scrolling sideways; Προσφορές and the rest flow to the next line */
-    nav .wrap { flex-wrap:wrap; overflow:visible; white-space:normal; gap:8px 18px; padding-top:10px; padding-bottom:10px; }
-    nav a { min-height:44px; display:inline-flex; align-items:center; }
-    nav .on { padding-bottom:0; }
-    .cat-btn { flex-basis:100%; justify-content:center; }
+    /* nav on a phone: Κατηγορίες full width, then 3 + 3:
+       Αρχική · Προϊόντα · Καλλιέργειες / Συμβουλές & Άρθρα · Προσφορές · Επικοινωνία */
+    nav .wrap { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 8px; overflow:visible; white-space:normal; padding-top:10px; padding-bottom:10px; }
+    nav a { min-height:44px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:15px; line-height:1.2; }
+    nav .on { padding-bottom:0; border-bottom:0; text-decoration:underline 3px var(--green); text-underline-offset:7px; }
+    nav a:not(:nth-child(6)) { white-space:nowrap; }
+    @media (max-width:360px) { nav a { font-size:14px; } nav .wrap { gap:6px 4px; } }
+    .cat-btn { grid-column:1 / -1; }
+    nav .wrap > a:nth-child(6) { order:4; }  /* Συμβουλές & Άρθρα → left of row 2 */
+    nav .wrap > a.offers { order:5; align-self:center; justify-self:center; min-height:44px; padding:0 16px; }
+    nav .wrap > a:nth-child(7) { order:6; } /* Επικοινωνία → right of row 2 */
     /* only the header stays pinned on a phone; the nav scrolls away to save height */
     .sticky { position:static; } header { position:sticky; top:0; z-index:50; background:var(--cream); box-shadow:0 2px 10px rgba(31,42,31,.08); }
     /* phone: the photo lives inside the frame (not the whole screen), so far more of the tree shows.
