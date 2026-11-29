@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroStore — πρόχειρο</title>
+<style>
+  :root { --green:#3b4a1e; --green2:#5a6b2c; --cream:#f6efe4; --sand:#efe4d2; --rust:#b5553a; --text:#1f2a1f; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color:var(--text); background:var(--cream); }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+  .topbar { background:var(--green); color:#fff; font-size:13px; }
+  .topbar .wrap { display:flex; justify-content:space-around; padding:10px 24px; flex-wrap:wrap; gap:8px; }
+  header .wrap { display:flex; align-items:center; gap:24px; padding:18px 24px; }
+  .logo { font-size:34px; font-weight:700; color:var(--green); line-height:1; }
+  .logo span { color:var(--green2); font-weight:400; }
+  .logo small { display:block; font-size:10px; letter-spacing:3px; color:#555; font-weight:600; margin-top:4px; }
+  .search { flex:1; border:1px solid #d8cdb9; border-radius:24px; padding:12px 18px; background:#fff; font-size:14px; color:#777; }
+  .icons { display:flex; gap:22px; font-size:12px; text-align:center; }
+  .icons div { min-width:44px; } .icons b { display:block; font-size:20px; }
+  nav { border-top:1px solid #e5dccb; border-bottom:1px solid #e5dccb; }
+  nav .wrap { display:flex; align-items:center; gap:28px; padding:12px 24px; overflow-x:auto; white-space:nowrap; }
+  .cat-btn { background:var(--green); color:#fff; padding:10px 24px; border-radius:24px; }
+  nav .on { border-bottom:3px solid var(--green); padding-bottom:4px; }
+  .offers { background:var(--rust); color:#fff; padding:6px 14px; border-radius:16px; }
+  .hero { position:relative; overflow:hidden; clip-path:inset(0 round 18px); border-radius:18px; min-height:60vh; color:#fff; display:flex; align-items:center; margin:16px 24px; background:#222; }
+  .hero > img { position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:0; }
+  .hero::after { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(20,28,12,.80) 0%, rgba(20,28,12,.45) 45%, rgba(0,0,0,0) 75%); }
+  .hero::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+    mask-image:linear-gradient(to right,black 0%,transparent 14%,transparent 86%,black 100%); -webkit-mask-image:linear-gradient(to right,black 0%,transparent 14%,transparent 86%,black 100%); }
+  .hero .wrap { position:relative; z-index:2; width:100%; }
+  @media (prefers-reduced-motion: reduce) { .hero > img { position:absolute; width:100%; height:100%; } }
+  .hero small { letter-spacing:2px; font-weight:600; font-size:13px; }
+  .hero h1 { font-size:54px; line-height:1.05; margin:12px 0; }
+  .btn-ghost { display:inline-block; margin-top:20px; border:2px solid #fff; padding:12px 24px; border-radius:28px; font-weight:600; }
+  .perks { background:var(--sand); }
+  .perks .wrap { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding:20px 24px; font-size:13px; }
+  .perks b { display:block; font-size:14px; }
+  section { padding:40px 0 10px; }
+  .head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:20px; }
+  .head h2 { font-size:28px; } .head h2::before { content:"— "; color:var(--rust); }
+  .cats { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+  .cat { background:var(--sand); border-radius:12px; overflow:hidden; text-align:center; font-weight:600; font-size:14px; }
+  .cat img { display:block; width:100%; height:100px; object-fit:cover; }
+  .cat p { padding:12px 6px; }
+  .prods { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .prod { background:#fff; border-radius:10px; padding:16px; display:flex; flex-direction:column; }
+  .prod .row { margin-top:auto !important; padding-top:10px; } /* price + cart sit on the same line in every card */
+  .prod img { display:block; width:100%; height:150px; object-fit:contain; }
+  .prod .brand { color:var(--rust); font-weight:600; font-size:14px; margin-top:12px; }
+  .prod .sub { font-size:13px; color:#555; }
+  .prod .row { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+  .prod .price { font-size:20px; font-weight:700; }
+  .cart { background:var(--green); color:#fff; width:44px; height:44px; border-radius:8px; display:grid; place-items:center; }
+  .assist { margin:40px 0; border-radius:16px; color:#fff; padding:36px; min-height:220px;
+    background: linear-gradient(100deg, var(--green) 50%, rgba(59,74,30,0) 50%), url(img/assist.jpg) right center / 55% auto no-repeat, var(--green); }
+  .assist h2 { font-size:30px; margin:8px 0; }
+  .btn-light { display:inline-block; margin-top:16px; background:var(--cream); color:var(--text); padding:12px 22px; border-radius:24px; font-weight:600; }
+  /* ui-ux-pro-max «E-commerce»: CTA above the fold, high hierarchy, rounded 16–24px, natural shadows, 150–300ms feedback, visible focus */
+  :root { --cta:#A16207; --ring:#15803D; }
+  body { font-size:16px; line-height:1.5; }
+  .sticky { position:sticky; top:0; z-index:50; background:var(--cream); box-shadow:0 2px 10px rgba(31,42,31,.08); }
+  .icons a { position:relative; min-width:44px; min-height:44px; display:block; }
+  .badge { position:absolute; top:-4px; right:2px; background:var(--cta); color:#fff; font-size:11px; font-weight:700; min-width:18px; height:18px; border-radius:9px; display:grid; place-items:center; }
+  .search { display:flex; align-items:center; gap:8px; padding:0 18px; }
+  .search input { border:0; outline:0; flex:1; font:inherit; font-size:15px; padding:12px 0; background:transparent; }
+  .search:focus-within { border-color:var(--ring); box-shadow:0 0 0 3px rgba(21,128,61,.2); }
+  .btn-cta { display:inline-block; margin-top:20px; background:var(--cta); color:#fff; padding:14px 28px; border-radius:28px; font-weight:700; font-size:17px; box-shadow:0 6px 18px rgba(0,0,0,.25); transition:transform .2s, box-shadow .2s; }
+  .btn-cta:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.3); }
+  .cat, .prod { border-radius:18px; box-shadow:0 2px 8px rgba(59,74,30,.08); transition:transform .2s, box-shadow .2s; cursor:pointer; }
+  .cat:hover, .prod:hover { transform:translateY(-3px); box-shadow:0 10px 22px rgba(59,74,30,.16); }
+  .cart { transition:background .2s; } .cart:hover { background:var(--cta); }
+  .prod .price { font-size:22px; }
+  a:focus-visible, input:focus-visible, .prod:focus-visible { outline:3px solid var(--ring); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce) { .cat, .prod, .btn-cta { transition:none; } }
+  /* motion-design: ambient hero breath · reveal in-view + 700ms (owner's rule) · playful fly-to-cart */
+  .hero > img { animation:breathe 22s ease-in-out infinite alternate; transform-origin:65% 50%; }
+  @keyframes breathe { from { transform:scale(1); } to { transform:scale(1.08); } }
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .5s cubic-bezier(.4,0,.2,1), transform .5s cubic-bezier(.4,0,.2,1); }
+  .reveal.in { opacity:1; transform:none; }
+  .flyer { position:fixed; z-index:100; width:72px; height:72px; object-fit:contain; border-radius:12px; background:#fff; box-shadow:0 8px 20px rgba(0,0,0,.25); pointer-events:none; }
+  .badge.pop { animation:pop .35s cubic-bezier(.175,.885,.32,1.275); }
+  @keyframes pop { 0% { transform:scale(1); } 50% { transform:scale(1.6); } 100% { transform:scale(1); } }
+  .cart.added { background:#15803D; }
+  /* cart with items: a short wiggle every 8 s (0.6 s of motion, then still) */
+  .icons a.has-items b { width:fit-content; margin:0 auto; transform-origin:50% 90%; animation:wiggle 8s ease-in-out 8s infinite; }
+  @keyframes wiggle { 0%,7.5%,100% { transform:rotate(0); } 1.5% { transform:rotate(-14deg); } 3% { transform:rotate(12deg); } 4.5% { transform:rotate(-8deg); } 6% { transform:rotate(4deg); } }
+  @media (prefers-reduced-motion: reduce) { .icons a.has-items b { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .hero > img { animation:none; } .reveal { opacity:1; transform:none; transition:none; } }
+  .draft { position:fixed; bottom:12px; right:12px; background:var(--rust); color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; }
+  @media (max-width:800px) {
+    .wrap { padding-left:16px; padding-right:16px; }
+    /* topbar: one message on a phone */
+    .topbar span:not(:first-child) { display:none; }
+    /* header: logo left, Σύνδεση/Αγαπημένα/Καλάθι always right, search on its own row */
+    header .wrap { flex-wrap:wrap; gap:10px 8px; padding:10px 16px; }
+    .logo { font-size:24px; min-height:44px; display:block; padding:8px 0; min-width:0; white-space:nowrap; }
+    .logo small { font-size:8px; letter-spacing:1px; }
+    .icons { margin-left:auto; gap:4px; font-size:11px; flex-shrink:0; }
+    .icons a { min-width:48px; }
+    nav .wrap { padding-left:16px !important; padding-right:16px !important; }
+    .head a { min-height:44px; display:inline-flex; align-items:center; }
+    .search { order:3; flex-basis:100%; }
+    /* nav: wraps instead of scrolling sideways; Προσφορές and the rest flow to the next line */
+    nav .wrap { flex-wrap:wrap; overflow:visible; white-space:normal; gap:8px 18px; padding-top:10px; padding-bottom:10px; }
+    nav a { min-height:44px; display:inline-flex; align-items:center; }
+    nav .on { padding-bottom:0; }
+    .cat-btn { flex-basis:100%; justify-content:center; }
+    /* only the header stays pinned on a phone; the nav scrolls away to save height */
+    .sticky { position:static; } header { position:sticky; top:0; z-index:50; background:var(--cream); box-shadow:0 2px 10px rgba(31,42,31,.08); }
+    /* phone: the photo lives inside the frame (not the whole screen), so far more of the tree shows.
+       A light JS parallax moves it within a 12% margin instead of the desktop fixed backdrop. */
+    .hero { margin:12px 16px; min-height:52vh; align-items:flex-end; padding-bottom:24px; }
+    .hero > img { position:absolute; top:0; left:0; width:100%; height:112%; object-position:62% 50%; animation:none; will-change:transform; }
+    .hero h1 { font-size:38px; }
+    .perks .wrap { grid-template-columns:1fr 1fr; padding-top:16px; padding-bottom:16px; }
+    .head { flex-wrap:wrap; gap:4px 12px; } .head h2 { font-size:23px; }
+    .cats { grid-template-columns:repeat(3,1fr); gap:10px; } .cat p { font-size:13px; }
+    .prods { grid-template-columns:1fr 1fr; gap:12px; } .prod { padding:12px; } .prod img { height:120px; }
+    .prod .price { font-size:19px; }
+    .assist { background:var(--green); padding:24px; } .assist h2 { font-size:24px; }
+  }
+  @media (max-width:420px) {
+    .cats { grid-template-columns:1fr 1fr; }
+    .hero h1 { font-size:32px; }
+    .icons a { min-width:44px; } .icons { font-size:10px; gap:2px; }
+    .logo small { display:none; } .logo { font-size:22px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>🚚 Δωρεάν μεταφορικά από 80€</span><span>🌿 Εξειδικευμένη υποστήριξη</span><span>🛡 Ασφαλείς αγορές</span></div></div>
+<div class="sticky"><header><div class="wrap">
+  <a class="logo" href="#">Agro<span>Store</span><small>ΓΕΩΠΟΝΙΚΑ ΠΡΟΪΟΝΤΑ &amp; ΛΥΣΕΙΣ</small></a>
+  <label class="search">🔍 <input type="search" aria-label="Αναζήτηση" placeholder="Αναζήτηση προϊόντων, εταιρειών, καλλιεργειών…"></label>
+  <div class="icons"><a href="#"><b>👤</b>Σύνδεση</a><a href="#"><b>♡</b>Αγαπημένα</a><a href="#" aria-label="Καλάθι, 2 προϊόντα"><b>🛒</b>Καλάθι<span class="badge">2</span></a></div>
+</div></header>
+<nav><div class="wrap">
+  <a class="cat-btn" href="#">☰ Κατηγορίες</a><a class="on" href="#">Αρχική</a><a href="#">Προϊόντα</a><a href="#">Καλλιέργειες ▾</a>
+  <a class="offers" href="#">Προσφορές</a><a href="#">Συμβουλές &amp; Άρθρα</a><a href="#">Επικοινωνία</a>
+</div></nav></div>
+<div class="hero"><img src="img/hero.jpg" alt=""><div class="wrap">
+  <small>ΓΕΩΠΟΝΙΚΑ ΠΡΟΪΟΝΤΑ · ΛΥΣΕΙΣ · ΥΠΟΣΤΗΡΙΞΗ</small>
+  <h1>Καλλιεργούμε<br>το αύριο.</h1>
+  <p>Όλα όσα χρειάζεσαι για την καλλιέργειά σου, σε ένα μέρος.</p>
+  <a class="btn-cta" href="#">Ανακάλυψε τα προϊόντα →</a>
+</div></div>
+<div class="perks"><div class="wrap">
+  <div><b>🌱 Μεγάλη γκάμα προϊόντων</b>για επαγγελματίες &amp; ερασιτέχνες</div>
+  <div><b>🚚 Γρήγορη αποστολή</b>σε όλη την Ελλάδα</div>
+  <div><b>🎧 Ψηφιακός βοηθός</b>για συμβουλές καλλιέργειας</div>
+  <div><b>🛡 Ασφαλείς αγορές</b>και αξιόπιστη εξυπηρέτηση</div>
+</div></div>
+<div class="wrap">
+  <section>
+    <div class="head"><h2>Αγόρασε ανά κατηγορία</h2><a href="#">Όλες οι κατηγορίες →</a></div>
+    <div class="cats">
+      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat1.jpg" alt=""><p>Λιπάσματα</p></a>
+      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat2.jpg" alt=""><p>Σπόροι</p></a>
+      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat3.jpg" alt=""><p>Φυτοπροστασία</p></a>
+      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat4.jpg" alt=""><p>Άρδευση</p></a>
+      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat5.jpg" alt=""><p>Εργαλεία</p></a>
+      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat6.jpg" alt=""><p>Χώματα &amp; Υποστρώματα</p></a>
+    </div>
+  </section>
+  <section>
+    <div class="head"><h2>Προτεινόμενα προϊόντα</h2><a href="#">Δες περισσότερα →</a></div>
+    <div class="prods">
+      <div class="prod"><img loading="lazy" width="200" height="150" src="img/p1.jpg" alt="YaraMila Complex"><div class="brand">YaraMila Complex</div><div class="sub">Λίπασμα 12-11-18 (25kg)</div><div class="row"><span class="price">39,90 €</span><a class="cart" href="#" aria-label="Στο καλάθι">🛒</a></div></div>
+      <div class="prod"><img loading="lazy" width="200" height="150" src="img/p2.jpg" alt="Σπόρος Ντομάτας"><div class="brand">Σπόρος Ντομάτας</div><div class="sub">Hybrid F1 (1000 σπόροι)</div><div class="row"><span class="price">48,00 €</span><a class="cart" href="#" aria-label="Στο καλάθι">🛒</a></div></div>
+      <div class="prod"><img loading="lazy" width="200" height="150" src="img/p3.jpg" alt="Score 250 EC"><div class="brand">Score 250 EC</div><div class="sub">Μυκητοκτόνο (1lt) · μόνο παραλαβή</div><div class="row"><span class="price">32,50 €</span><a class="cart" href="#" aria-label="Στο καλάθι">🛒</a></div></div>
+      <div class="prod"><img loading="lazy" width="200" height="150" src="img/p4.jpg" alt="Σωλήνας Άρδευσης"><div class="brand">Σωλήνας Άρδευσης</div><div class="sub">σταγόνας 16mm (100m)</div><div class="row"><span class="price">24,90 €</span><a class="cart" href="#" aria-label="Στο καλάθι">🛒</a></div></div>
+    </div>
+  </section>
+  <div class="assist">
+    <small>ΨΗΦΙΑΚΟΣ ΒΟΗΘΟΣ</small>
+    <h2>Ο έξυπνος σύμβουλος<br>για την καλλιέργειά σου.</h2>
+    <p>Ρώτησε, πάρε εξατομικευμένες προτάσεις και λύσεις για τα φυτά και την παραγωγή σου.</p>
+    <a class="btn-light" href="#">Ρώτησε τον ψηφιακό βοηθό →</a>
+  </div>
+</div>
+<div class="draft">Πρόχειρο</div>
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__motion = []; var log = function (l) { __motion.push([l, Math.round(performance.now())]); };
+
+  // Reveal: each grid rises in when it is in view, 700 ms later, cards staggered 80 ms
+  var groups = document.querySelectorAll('.cats, .prods, .assist'); // nothing above the fold: never animate on load
+  groups.forEach(function (g) {
+    var items = g.matches('.assist') ? [g] : Array.prototype.slice.call(g.children);
+    items.forEach(function (el, i) { el.classList.add('reveal'); el.style.transitionDelay = (i * 80) + 'ms'; });
+  });
+  if (reduce) return;
+
+  // Phone parallax: the hero photo drifts up to 12% of the frame as the frame scrolls
+  var hero = document.querySelector('.hero'), heroImg = hero.querySelector('img'), phone = matchMedia('(max-width:800px)');
+  var ticking = false;
+  function drift() {
+    ticking = false;
+    if (!phone.matches) { heroImg.style.transform = ''; return; }
+    var r = hero.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / r.height));
+    heroImg.style.transform = 'translateY(' + (-p * r.height * 0.12).toFixed(1) + 'px)';
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+  phone.addEventListener('change', drift); drift();
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target); log('seen ' + e.target.className);
+      setTimeout(function () {
+        (e.target.matches('.assist') ? [e.target] : Array.prototype.slice.call(e.target.children))
+          .forEach(function (el) { el.classList.add('in'); });
+        log('revealed ' + e.target.className);
+      }, 700);
+    });
+  }, { threshold: 0.2 });
+  groups.forEach(function (g) { io.observe(g); });
+
+  // Fly to cart: the product photo arcs to the header cart, the badge pops +1
+  var badge = document.querySelector('.badge'), count = parseInt(badge.textContent, 10);
+  var cartIcon = badge.parentNode;
+  if (count > 0) cartIcon.classList.add('has-items');
+  document.querySelectorAll('.prod .cart').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var img = btn.closest('.prod').querySelector('img'), a = img.getBoundingClientRect(), b = cartIcon.getBoundingClientRect();
+      var f = img.cloneNode(); f.className = 'flyer'; f.removeAttribute('loading');
+      f.style.left = (a.left + a.width / 2 - 36) + 'px'; f.style.top = (a.top + a.height / 2 - 36) + 'px';
+      document.body.appendChild(f);
+      var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+      log('fly start');
+      f.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
+        { transform: 'translate(' + dx * 0.45 + 'px,' + (dy * 0.45 - 90) + 'px) scale(.8)', opacity: 1, offset: .5 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.2)', opacity: .4 }
+      ], { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = function () {
+        f.remove(); badge.textContent = ++count; cartIcon.classList.add('has-items');
+        badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
+        btn.classList.add('added'); setTimeout(function () { btn.classList.remove('added'); }, 900);
+        log('landed, badge ' + count);
+      };
+    });
+  });
+})();
+</script>
+</body>
+</html>
