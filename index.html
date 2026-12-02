@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgroStore — πρόχειρο</title>
 <style>
-  :root { --green:#3b4a1e; --green2:#5a6b2c; --cream:#f6efe4; --sand:#efe4d2; --rust:#b5553a; --text:#1f2a1f; }
+  :root { --green:#3b4a1e; --green2:#5a6b2c; --cream:#f8f8f5; --sand:#eeeee9; --rust:#b5553a; --text:#1f2a1f; }
   * { box-sizing:border-box; margin:0; }
   body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color:var(--text); background:var(--cream); }
   a { color:inherit; text-decoration:none; }
@@ -19,23 +19,34 @@
   header .wrap { display:flex; align-items:center; gap:24px; padding:18px 24px; }
   .logo { font-size:34px; font-weight:700; color:var(--green); line-height:1; }
   .logo span { color:var(--green2); font-weight:400; }
-  .logo small { display:block; font-size:10px; letter-spacing:3px; color:#555; font-weight:600; margin-top:4px; }
-  .search { flex:1; border:1px solid #d8cdb9; border-radius:24px; padding:12px 18px; background:#fff; font-size:14px; color:#5f5f5f; }
+  .logo small { display:block; font-size:11px; letter-spacing:2px; color:#555; font-weight:600; margin-top:4px; }
+  .search { flex:1; border:1px solid #dcdcd5; border-radius:24px; padding:12px 18px; background:#fff; font-size:14px; color:#5f5f5f; }
   .icons { display:flex; gap:22px; font-size:12px; text-align:center; }
   .icons div { min-width:44px; } .icons b { display:block; font-size:20px; }
-  nav { border-top:1px solid #e5dccb; border-bottom:1px solid #e5dccb; }
+  nav { border-top:1px solid #e6e6e0; border-bottom:1px solid #e6e6e0; }
   nav .wrap { display:flex; align-items:center; gap:28px; padding:12px 24px; overflow-x:auto; white-space:nowrap; }
   .cat-btn { background:var(--green); color:#fff; padding:10px 24px; border-radius:24px; }
   nav .on { border-bottom:3px solid var(--green); padding-bottom:4px; }
   .offers { background:var(--rust); color:#fff; padding:6px 14px; border-radius:16px; }
-  .hero { position:relative; overflow:hidden; clip-path:inset(0 round 18px); border-radius:18px; min-height:60vh; color:#fff; display:flex; align-items:center; margin:16px 24px; background:#222; }
+  /* sheen: a soft band of light crosses the Προσφορές pill every 6 s (impeccable live, 2 Dec 2026) */
+  .offers { position:relative; overflow:hidden; isolation:isolate; }
+  .offers::after { content:""; position:absolute; inset:-2px auto -2px 0; width:45%; z-index:-1; pointer-events:none;
+    background:linear-gradient(105deg, transparent 0%, rgba(255,236,200,.55) 50%, transparent 100%);
+    transform:translateX(-120%); animation:offers-sheen 6s cubic-bezier(.4,0,.2,1) 1.2s infinite; }
+  @keyframes offers-sheen { 0% { transform:translateX(-120%); } 18%, 100% { transform:translateX(340%); } }
+  @media (prefers-reduced-motion: reduce) { .offers::after { animation:none; display:none; } }
+  .hero { position:relative; overflow:hidden; clip-path:inset(0 round 18px); border-radius:18px; min-height:60vh; padding:48px 0; color:#fff; display:flex; align-items:center; margin:16px 24px; background:#222; }
   .hero > img { position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:0; }
   .hero::after { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(20,28,12,.80) 0%, rgba(20,28,12,.45) 45%, rgba(0,0,0,0) 75%); }
   .hero::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
     mask-image:linear-gradient(to right,black 0%,transparent 14%,transparent 86%,black 100%); -webkit-mask-image:linear-gradient(to right,black 0%,transparent 14%,transparent 86%,black 100%); }
   .hero .wrap { position:relative; z-index:2; width:100%; }
   @media (prefers-reduced-motion: reduce) { .hero > img { position:absolute; width:100%; height:100%; } }
-  .hero small { letter-spacing:2px; font-weight:600; font-size:13px; }
+  .hero h1 + p { font-size:19px; line-height:1.45; max-width:34ch; }
+  @media (max-width:800px) { .hero h1 + p { font-size:17px; } }
+  /* headings in Literata (serif, has Greek); body stays the system font */
+  h1, h2 { font-family:"Literata", Georgia, serif; font-weight:700; letter-spacing:-0.01em; }
+  .hero h1 { font-weight:600; letter-spacing:-0.015em; }
   .hero h1 { font-size:54px; line-height:1.05; margin:12px 0; }
   .btn-ghost { display:inline-block; margin-top:20px; border:2px solid #fff; padding:12px 24px; border-radius:28px; font-weight:600; }
   .perks { background:var(--sand); }
@@ -49,9 +60,41 @@
   .cat img { display:block; width:100%; height:100px; object-fit:cover; }
   .cat p { padding:12px 6px; }
   .prods { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-  .prod { background:#fff; border-radius:10px; padding:16px; display:flex; flex-direction:column; }
+  .prod { background:#fff; border:1px solid #e6e6e0; border-radius:10px; padding:16px; display:flex; flex-direction:column; }
   .prod .row { margin-top:auto !important; padding-top:10px; } /* price + cart sit on the same line in every card */
   .prod img { display:block; width:100%; height:150px; object-fit:contain; }
+  /* 3D test (2 Dec 2026): product 1 as a turning bag; the photo stays as the fallback */
+  .prod-3d { position:relative; height:150px; }
+  .prod-3d canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .prod-3d.is-3d img { visibility:hidden; }
+  /* R1: «Αγοράζεις συχνά» */
+  .again-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .again-item { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #e6e6e0; border-radius:12px; padding:10px 12px; }
+  .again-item img { width:64px; height:64px; object-fit:contain; flex-shrink:0; }
+  .again-text { min-width:0; flex:1; font-size:14px; }
+  .again-text b { display:block; }
+  .again-text span { display:block; font-size:13px; color:#555; margin-top:2px; }
+  .again-btn { flex-shrink:0; min-height:44px; padding:0 14px; border:0; border-radius:22px; background:var(--green); color:#fff; font:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:background .2s; }
+  .again-btn:hover { background:var(--green2); }
+  .again-btn.added { background:#15803D; }
+  @media (max-width:800px) { .again-row { grid-template-columns:1fr; } .again-long { display:none; } .again-btn { padding:0 18px; } }
+  /* B2: «μαζί με αυτό παίρνουν συνήθως» after an add to cart */
+  .pair { position:fixed; z-index:120; top:112px; right:max(24px, calc((100vw - 1100px) / 2 + 24px)); width:340px; background:#fff; border:1px solid #e6e6e0; border-radius:14px; box-shadow:0 12px 32px rgba(31,42,31,.18); padding:14px 16px 16px;
+    opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none;
+    transition:opacity .25s cubic-bezier(.4,0,.2,1), transform .25s cubic-bezier(.4,0,.2,1), visibility 0s linear .25s; }
+  .pair.open { opacity:1; visibility:visible; transform:none; pointer-events:auto; transition-delay:0s; }
+  .pair-head { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--green); }
+  .pair-head .ic { color:#15803D; width:20px; height:20px; }
+  .pair-x { margin-left:auto; width:44px; height:44px; margin-right:-10px; border:0; background:none; color:#555; cursor:pointer; border-radius:22px; display:grid; place-items:center; }
+  .pair-x:hover { background:var(--sand); }
+  .pair p { font-size:13px; color:#555; margin:2px 0 10px; }
+  .pair-item { display:flex; align-items:center; gap:12px; }
+  .pair-item img { width:56px; height:56px; object-fit:contain; border:1px solid #e6e6e0; border-radius:8px; flex-shrink:0; }
+  .pair-item div { flex:1; min-width:0; font-size:14px; } .pair-item b { display:block; } .pair-item span { font-size:13px; color:#555; }
+  .pair-add { min-height:44px; padding:0 14px; border:0; border-radius:22px; background:var(--cta); color:#fff; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  .pair-add.added { background:#15803D; }
+  @media (max-width:800px) { .pair { top:auto; bottom:12px; left:12px; right:12px; width:auto; transform:translateY(12px); } .pair.open { transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .pair, .pair.open { transform:none; transition:opacity .2s, visibility 0s linear .2s; } .pair.open { transition-delay:0s; } }
   .prod .brand { color:var(--rust); font-weight:600; font-size:14px; margin-top:12px; }
   .prod .sub { font-size:13px; color:#555; }
   .prod .row { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
@@ -62,7 +105,7 @@
   .assist h2 { font-size:30px; margin:8px 0; }
   .btn-light { display:inline-block; margin-top:16px; background:var(--cream); color:var(--text); padding:12px 22px; border-radius:24px; font-weight:600; }
   /* ui-ux-pro-max «E-commerce»: CTA above the fold, high hierarchy, rounded 16–24px, natural shadows, 150–300ms feedback, visible focus */
-  :root { --cta:#A16207; --ring:#15803D; }
+  :root { --cta:#b5553a; --ring:#15803D; }
   body { font-size:16px; line-height:1.5; }
   .sticky { position:sticky; top:0; z-index:50; background:var(--cream); box-shadow:0 2px 10px rgba(31,42,31,.08); }
   .icons a { position:relative; min-width:44px; min-height:44px; display:block; }
@@ -106,7 +149,7 @@
     /* header: logo left, Σύνδεση/Αγαπημένα/Καλάθι always right, search on its own row */
     header .wrap { flex-wrap:wrap; gap:10px 8px; padding:10px 16px; }
     .logo { font-size:24px; min-height:44px; display:block; padding:8px 0; min-width:0; white-space:nowrap; }
-    .logo small { font-size:8px; letter-spacing:1px; }
+    .logo small { font-size:11px; letter-spacing:.5px; }
     .icons { margin-left:auto; gap:12px; font-size:12px; flex-shrink:0; }
     .icons a { min-width:48px; }
     nav .wrap { padding-left:16px !important; padding-right:16px !important; }
@@ -127,7 +170,7 @@
     .sticky { position:static; } header { position:sticky; top:0; z-index:50; background:var(--cream); box-shadow:0 2px 10px rgba(31,42,31,.08); }
     /* phone: the photo lives inside the frame (not the whole screen), so far more of the tree shows.
        A light JS parallax moves it within a 12% margin instead of the desktop fixed backdrop. */
-    .hero { margin:0; border-radius:0; clip-path:none; min-height:56vh; align-items:flex-end; padding-bottom:24px; }
+    .hero { margin:0; border-radius:0; clip-path:none; min-height:56vh; align-items:flex-end; padding:32px 0 24px; }
     .hero::before { display:none; }
     .hero > img { position:absolute; top:0; left:0; width:100%; height:140%; object-position:62% 50%; animation:breathe-m 10s ease-in-out infinite alternate; transform-origin:60% 40%; will-change:transform; }
     /* phone breathing uses the separate `scale` property, so it adds to the JS parallax `transform` instead of replacing it */
@@ -157,7 +200,10 @@
   nav .ic { margin-left:2px; }
   .cat-btn .ic { margin-right:6px; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&display=swap">
 </head>
+<!-- impeccable-disable marquee: owner chose the Προσφορές sheen in live mode, 2 Dec 2026; it rests 82% of each 6 s cycle -->
 <body>
 <div class="topbar"><div class="wrap"><div class="track"><span><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg> Δωρεάν μεταφορικά από 80€</span><span><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg> Εξειδικευμένη υποστήριξη</span><span><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Ασφαλείς αγορές</span><span class="dup" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg> Δωρεάν μεταφορικά από 80€</span><span class="dup" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg> Εξειδικευμένη υποστήριξη</span><span class="dup" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Ασφαλείς αγορές</span></div></div></div>
 <div class="sticky"><header><div class="wrap">
@@ -167,10 +213,10 @@
 </div></header>
 <nav><div class="wrap">
   <a class="cat-btn" href="#"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg> Κατηγορίες</a><a class="on" href="#">Αρχική</a><a href="#">Προϊόντα</a><a href="#">Καλλιέργειες <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></a>
-  <a class="offers" href="#">Προσφορές</a><a href="#">Συμβουλές &amp; Άρθρα</a><a href="#">Επικοινωνία</a>
+  <a class="offers" href="#">Προσφορές</a>
+  <a href="#">Συμβουλές &amp; Άρθρα</a><a href="#">Επικοινωνία</a>
 </div></nav></div>
 <div class="hero"><img src="img/hero.jpg" srcset="img/hero-m.jpg 1200w, img/hero.jpg 1774w" sizes="(max-width:800px) 1200px, 100vw" alt=""><div class="wrap">
-  <small>ΓΕΩΠΟΝΙΚΑ ΠΡΟΪΟΝΤΑ · ΛΥΣΕΙΣ · ΥΠΟΣΤΗΡΙΞΗ</small>
   <h1>Καλλιεργούμε<br>το αύριο.</h1>
   <p>Όλα όσα χρειάζεσαι για την καλλιέργειά σου, σε ένα μέρος.</p>
   <a class="btn-cta" href="#">Ανακάλυψε τα προϊόντα <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
@@ -182,6 +228,15 @@
   <div><b><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Ασφαλείς αγορές</b>και αξιόπιστη εξυπηρέτηση</div>
 </div></div>
 <div class="wrap">
+  <!-- R1 (2 Dec 2026): repeat purchases, one tap back into the cart. A signed-in customer's history; sample data in this mockup -->
+  <section class="again" aria-labelledby="again-h">
+    <div class="head"><h2 id="again-h">Αγοράζεις συχνά</h2><a href="#">Οι παραγγελίες μου</a></div>
+    <div class="again-row">
+      <div class="again-item" data-name="YaraMila Complex"><img src="img/p1.jpg" width="64" height="64" alt=""><div class="again-text"><b>YaraMila Complex 25kg</b><span>Τελευταία φορά 12 Οκτ · 39,90 €</span></div><button class="again-btn" type="button">Ξανά<span class="again-long"> στο καλάθι</span></button></div>
+      <div class="again-item" data-name="Σωλήνας Άρδευσης"><img src="img/p4.jpg" width="64" height="64" alt=""><div class="again-text"><b>Σωλήνας σταγόνας 100m</b><span>Κάθε ~2 μήνες · 24,90 €</span></div><button class="again-btn" type="button">Ξανά<span class="again-long"> στο καλάθι</span></button></div>
+      <div class="again-item" data-name="Σπόρος Ντομάτας"><img src="img/p2.jpg" width="64" height="64" alt=""><div class="again-text"><b>Σπόρος Ντομάτας F1</b><span>Τελευταία φορά Μάρ · 48,00 €</span></div><button class="again-btn" type="button">Ξανά<span class="again-long"> στο καλάθι</span></button></div>
+    </div>
+  </section>
   <section>
     <div class="head"><h2>Αγόρασε ανά κατηγορία</h2><a href="#">Όλες οι κατηγορίες <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
     <div class="cats">
@@ -196,10 +251,10 @@
   <section>
     <div class="head"><h2>Προτεινόμενα προϊόντα</h2><a href="#">Δες περισσότερα <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
     <div class="prods">
-      <div class="prod"><img loading="lazy" width="200" height="150" src="img/p1.jpg" alt="YaraMila Complex"><div class="brand">YaraMila Complex</div><div class="sub">Λίπασμα 12-11-18 (25kg)</div><div class="row"><span class="price">39,90 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
-      <div class="prod"><img loading="lazy" width="200" height="150" src="img/p2.jpg" alt="Σπόρος Ντομάτας"><div class="brand">Σπόρος Ντομάτας</div><div class="sub">Hybrid F1 (1000 σπόροι)</div><div class="row"><span class="price">48,00 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
-      <div class="prod"><img loading="lazy" width="200" height="150" src="img/p3.jpg" alt="Score 250 EC"><div class="brand">Score 250 EC</div><div class="sub">Μυκητοκτόνο (1lt) · μόνο παραλαβή</div><div class="row"><span class="price">32,50 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
-      <div class="prod"><img loading="lazy" width="200" height="150" src="img/p4.jpg" alt="Σωλήνας Άρδευσης"><div class="brand">Σωλήνας Άρδευσης</div><div class="sub">σταγόνας 16mm (100m)</div><div class="row"><span class="price">24,90 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
+      <div class="prod"><div class="prod-3d" data-shape="bag" data-tex="img/p1.jpg" data-crop="0.21,0.02,0.79,0.98"><img loading="lazy" width="200" height="150" src="img/p1.jpg" alt="YaraMila Complex"></div><div class="brand">YaraMila Complex</div><div class="sub">Λίπασμα 12-11-18 (25kg)</div><div class="row"><span class="price">39,90 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
+      <div class="prod"><div class="prod-3d" data-shape="pouch" data-tex="img/p2.jpg" data-crop="0.25,0.01,0.76,0.98"><img loading="lazy" width="200" height="150" src="img/p2.jpg" alt="Σπόρος Ντομάτας"></div><div class="brand">Σπόρος Ντομάτας</div><div class="sub">Hybrid F1 (1000 σπόροι)</div><div class="row"><span class="price">48,00 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
+      <div class="prod"><div class="prod-3d" data-shape="bottle" data-tex="img/p3.jpg" data-crop="0.31,0.04,0.70,0.74"><img loading="lazy" width="200" height="150" src="img/p3.jpg" alt="Score 250 EC"></div><div class="brand">Score 250 EC</div><div class="sub">Μυκητοκτόνο (1lt) · μόνο παραλαβή</div><div class="row"><span class="price">32,50 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
+      <div class="prod"><div class="prod-3d" data-shape="coil" data-tex="img/p4.jpg"><img loading="lazy" width="200" height="150" src="img/p4.jpg" alt="Σωλήνας Άρδευσης"></div><div class="brand">Σωλήνας Άρδευσης</div><div class="sub">σταγόνας 16mm (100m)</div><div class="row"><span class="price">24,90 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
     </div>
   </section>
   <div class="assist">
@@ -208,6 +263,13 @@
     <p>Ρώτησε, πάρε εξατομικευμένες προτάσεις και λύσεις για τα φυτά και την παραγωγή σου.</p>
     <a class="btn-light" href="#">Ρώτησε τον ψηφιακό βοηθό <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
   </div>
+</div>
+<!-- B2 (2 Dec 2026): after an add to cart, suggest what is usually bought with it -->
+<div class="pair" role="region" aria-label="Προτάσεις για το καλάθι" aria-live="polite">
+  <div class="pair-head"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span class="pair-added">Προστέθηκε στο καλάθι</span>
+    <button class="pair-x" type="button" aria-label="Κλείσιμο"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></div>
+  <p>Μαζί με αυτό παίρνουν συνήθως:</p>
+  <div class="pair-item"><img src="img/p4.jpg" width="56" height="56" alt=""><div><b class="pair-name">Σωλήνας Άρδευσης</b><span class="pair-price">24,90 €</span></div><button class="pair-add" type="button">Προσθήκη</button></div>
 </div>
 <div class="draft">Πρόχειρο</div>
 <script>
@@ -253,32 +315,103 @@
   }, { threshold: 0.2 });
   groups.forEach(function (g) { io.observe(g); });
 
-  // Fly to cart: the product photo arcs to the header cart, the badge pops +1
+})();
+
+// Cart: fly-to-cart, R1 «Ξανά στο καλάθι» and B2 «μαζί με αυτό». Runs with reduced motion too (no flight then).
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var log = function (l) { (window.__motion = window.__motion || []).push([l, Math.round(performance.now())]); };
   var badge = document.querySelector('.badge'), count = parseInt(badge.textContent, 10);
   var cartIcon = badge.parentNode;
   if (count > 0) cartIcon.classList.add('has-items');
+
+  // product facts read from the cards, so the panel never disagrees with the grid
+  var products = {};
+  document.querySelectorAll('.prod').forEach(function (p) {
+    var name = p.querySelector('.brand').textContent.trim();
+    products[name] = { img: p.querySelector('img').getAttribute('src'), price: p.querySelector('.price').textContent.trim() };
+  });
+  // usually bought together (sample pairs; a real shop takes these from its order history)
+  var pairs = {
+    'YaraMila Complex': 'Σωλήνας Άρδευσης',
+    'Σπόρος Ντομάτας': 'YaraMila Complex',
+    'Score 250 EC': 'Σπόρος Ντομάτας',
+    'Σωλήνας Άρδευσης': 'Σπόρος Ντομάτας'
+  };
+
+  // the product photo arcs to the header cart, the badge pops +1, then done() runs
+  function addToCart(img, button, done) {
+    var landed = function () {
+      badge.textContent = ++count; cartIcon.classList.add('has-items');
+      cartIcon.setAttribute('aria-label', 'Καλάθι, ' + count + ' προϊόντα');
+      badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
+      button.classList.add('added'); setTimeout(function () { button.classList.remove('added'); }, 900);
+      log('landed, badge ' + count);
+      if (done) done();
+    };
+    if (reduce) { landed(); return; }
+    var a = img.getBoundingClientRect(), b = cartIcon.getBoundingClientRect();
+    var f = img.cloneNode(); f.className = 'flyer'; f.removeAttribute('loading'); f.removeAttribute('width'); f.removeAttribute('height');
+    f.style.left = (a.left + a.width / 2 - 36) + 'px'; f.style.top = (a.top + a.height / 2 - 36) + 'px';
+    document.body.appendChild(f);
+    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    log('fly start');
+    f.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: 'translate(' + dx * 0.45 + 'px,' + (dy * 0.45 - 90) + 'px) scale(.8)', opacity: 1, offset: .5 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.2)', opacity: .4 }
+    ], { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = function () { f.remove(); landed(); };
+  }
+
+  // B2 panel
+  var panel = document.querySelector('.pair'), closeTimer = 0, current = null;
+  var pImg = panel.querySelector('.pair-item img'), pName = panel.querySelector('.pair-name');
+  var pPrice = panel.querySelector('.pair-price'), pAdd = panel.querySelector('.pair-add');
+  var pAdded = panel.querySelector('.pair-added');
+  function closePanel() { panel.classList.remove('open'); clearTimeout(closeTimer); log('pair closed'); }
+  function armClose() { clearTimeout(closeTimer); closeTimer = setTimeout(closePanel, 8000); }
+  function showPair(addedName) {
+    var name = pairs[addedName]; if (!name || !products[name]) return;
+    current = name;
+    pAdded.textContent = 'Προστέθηκε: ' + addedName;
+    pImg.src = products[name].img; pName.textContent = name; pPrice.textContent = products[name].price;
+    pAdd.textContent = 'Προσθήκη'; pAdd.disabled = false;
+    panel.classList.add('open'); armClose(); log('pair open ' + name);
+  }
+  panel.querySelector('.pair-x').addEventListener('click', closePanel);
+  panel.addEventListener('mouseenter', function () { clearTimeout(closeTimer); });
+  panel.addEventListener('mouseleave', armClose);
+  panel.addEventListener('focusin', function () { clearTimeout(closeTimer); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
+  pAdd.addEventListener('click', function () {
+    if (pAdd.disabled) return;
+    pAdd.disabled = true;
+    addToCart(pImg, pAdd, function () { pAdd.textContent = 'Μπήκε στο καλάθι'; pAdded.textContent = 'Προστέθηκε: ' + current; setTimeout(closePanel, 1500); });
+  });
+
+  // product cards
   document.querySelectorAll('.prod .cart').forEach(function (btn) {
     btn.addEventListener('click', function (ev) {
       ev.preventDefault();
-      var img = btn.closest('.prod').querySelector('img'), a = img.getBoundingClientRect(), b = cartIcon.getBoundingClientRect();
-      var f = img.cloneNode(); f.className = 'flyer'; f.removeAttribute('loading');
-      f.style.left = (a.left + a.width / 2 - 36) + 'px'; f.style.top = (a.top + a.height / 2 - 36) + 'px';
-      document.body.appendChild(f);
-      var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-      log('fly start');
-      f.animate([
-        { transform: 'translate(0,0) scale(1)', opacity: 1 },
-        { transform: 'translate(' + dx * 0.45 + 'px,' + (dy * 0.45 - 90) + 'px) scale(.8)', opacity: 1, offset: .5 },
-        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.2)', opacity: .4 }
-      ], { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = function () {
-        f.remove(); badge.textContent = ++count; cartIcon.classList.add('has-items');
-        badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
-        btn.classList.add('added'); setTimeout(function () { btn.classList.remove('added'); }, 900);
-        log('landed, badge ' + count);
-      };
+      var card = btn.closest('.prod'), name = card.querySelector('.brand').textContent.trim();
+      addToCart(card.querySelector('img'), btn, function () { showPair(name); });
+    });
+  });
+  // R1 «Ξανά στο καλάθι»
+  document.querySelectorAll('.again-item').forEach(function (item) {
+    var btn = item.querySelector('.again-btn'), label = btn.innerHTML;
+    btn.setAttribute('aria-label', 'Ξανά στο καλάθι: ' + item.querySelector('b').textContent);
+    btn.addEventListener('click', function () {
+      addToCart(item.querySelector('img'), btn, function () {
+        btn.textContent = 'Μπήκε'; setTimeout(function () { btn.innerHTML = label; }, 1500);
+        showPair(item.dataset.name);
+      });
     });
   });
 })();
 </script>
+<!-- 3D product cards: product-3d.js. Three.js from jsDelivr. -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script type="module" src="product-3d.js"></script>
 </body>
 </html>
