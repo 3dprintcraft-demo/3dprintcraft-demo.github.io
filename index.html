@@ -1,417 +1,293 @@
-<!doctype html>
-<html lang="el">
+<!DOCTYPE html>
+<html lang="el" data-root="./">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgroStore — πρόχειρο</title>
-<style>
-  :root { --green:#3b4a1e; --green2:#5a6b2c; --cream:#f8f8f5; --sand:#eeeee9; --rust:#b5553a; --text:#1f2a1f; }
-  * { box-sizing:border-box; margin:0; }
-  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color:var(--text); background:var(--cream); }
-  a { color:inherit; text-decoration:none; }
-  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
-  .topbar { background:var(--green); color:#fff; font-size:13px; }
-  .topbar .wrap { padding:10px 24px; }
-  .topbar .track { display:flex; justify-content:space-around; flex-wrap:wrap; gap:8px; }
-  .topbar .dup { display:none; }
-  @media (prefers-reduced-motion: reduce) { .topbar .track { animation:none !important; width:auto !important; flex-direction:column; align-items:center; } .topbar .dup { display:none !important; } }
-  header .wrap { display:flex; align-items:center; gap:24px; padding:18px 24px; }
-  .logo { font-size:34px; font-weight:700; color:var(--green); line-height:1; }
-  .logo span { color:var(--green2); font-weight:400; }
-  .logo small { display:block; font-size:11px; letter-spacing:2px; color:#555; font-weight:600; margin-top:4px; }
-  .search { flex:1; border:1px solid #dcdcd5; border-radius:24px; padding:12px 18px; background:#fff; font-size:14px; color:#5f5f5f; }
-  .icons { display:flex; gap:22px; font-size:12px; text-align:center; }
-  .icons div { min-width:44px; } .icons b { display:block; font-size:20px; }
-  nav { border-top:1px solid #e6e6e0; border-bottom:1px solid #e6e6e0; }
-  nav .wrap { display:flex; align-items:center; gap:28px; padding:12px 24px; overflow-x:auto; white-space:nowrap; }
-  .cat-btn { background:var(--green); color:#fff; padding:10px 24px; border-radius:24px; }
-  nav .on { border-bottom:3px solid var(--green); padding-bottom:4px; }
-  .offers { background:var(--rust); color:#fff; padding:6px 14px; border-radius:16px; }
-  /* sheen: a soft band of light crosses the Προσφορές pill every 6 s (impeccable live, 2 Dec 2026) */
-  .offers { position:relative; overflow:hidden; isolation:isolate; }
-  .offers::after { content:""; position:absolute; inset:-2px auto -2px 0; width:45%; z-index:-1; pointer-events:none;
-    background:linear-gradient(105deg, transparent 0%, rgba(255,236,200,.55) 50%, transparent 100%);
-    transform:translateX(-120%); animation:offers-sheen 6s cubic-bezier(.4,0,.2,1) 1.2s infinite; }
-  @keyframes offers-sheen { 0% { transform:translateX(-120%); } 18%, 100% { transform:translateX(340%); } }
-  @media (prefers-reduced-motion: reduce) { .offers::after { animation:none; display:none; } }
-  .hero { position:relative; overflow:hidden; clip-path:inset(0 round 18px); border-radius:18px; min-height:60vh; padding:48px 0; color:#fff; display:flex; align-items:center; margin:16px 24px; background:#222; }
-  .hero > img { position:fixed; top:0; left:0; width:100vw; height:100vh; object-fit:cover; z-index:0; }
-  .hero::after { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(20,28,12,.80) 0%, rgba(20,28,12,.45) 45%, rgba(0,0,0,0) 75%); }
-  .hero::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
-    mask-image:linear-gradient(to right,black 0%,transparent 14%,transparent 86%,black 100%); -webkit-mask-image:linear-gradient(to right,black 0%,transparent 14%,transparent 86%,black 100%); }
-  .hero .wrap { position:relative; z-index:2; width:100%; }
-  @media (prefers-reduced-motion: reduce) { .hero > img { position:absolute; width:100%; height:100%; } }
-  .hero h1 + p { font-size:19px; line-height:1.45; max-width:34ch; }
-  @media (max-width:800px) { .hero h1 + p { font-size:17px; } }
-  /* headings in Literata (serif, has Greek); body stays the system font */
-  h1, h2 { font-family:"Literata", Georgia, serif; font-weight:700; letter-spacing:-0.01em; }
-  .hero h1 { font-weight:600; letter-spacing:-0.015em; }
-  .hero h1 { font-size:54px; line-height:1.05; margin:12px 0; }
-  .btn-ghost { display:inline-block; margin-top:20px; border:2px solid #fff; padding:12px 24px; border-radius:28px; font-weight:600; }
-  .perks { background:var(--sand); }
-  .perks .wrap { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding:20px 24px; font-size:13px; }
-  .perks b { display:block; font-size:14px; }
-  section { padding:40px 0 10px; }
-  .head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:20px; }
-  .head h2 { font-size:28px; } .head h2::before { content:"— "; color:var(--rust); }
-  .cats { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
-  .cat { background:var(--sand); border-radius:12px; overflow:hidden; text-align:center; font-weight:600; font-size:14px; }
-  .cat img { display:block; width:100%; height:100px; object-fit:cover; }
-  .cat p { padding:12px 6px; }
-  .prods { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-  .prod { background:#fff; border:1px solid #e6e6e0; border-radius:10px; padding:16px; display:flex; flex-direction:column; }
-  .prod .row { margin-top:auto !important; padding-top:10px; } /* price + cart sit on the same line in every card */
-  .prod img { display:block; width:100%; height:150px; object-fit:contain; }
-  /* 3D test (2 Dec 2026): product 1 as a turning bag; the photo stays as the fallback */
-  .prod-3d { position:relative; height:150px; }
-  .prod-3d canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
-  .prod-3d.is-3d img { visibility:hidden; }
-  /* R1: «Αγοράζεις συχνά» */
-  .again-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .again-item { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #e6e6e0; border-radius:12px; padding:10px 12px; }
-  .again-item img { width:64px; height:64px; object-fit:contain; flex-shrink:0; }
-  .again-text { min-width:0; flex:1; font-size:14px; }
-  .again-text b { display:block; }
-  .again-text span { display:block; font-size:13px; color:#555; margin-top:2px; }
-  .again-btn { flex-shrink:0; min-height:44px; padding:0 14px; border:0; border-radius:22px; background:var(--green); color:#fff; font:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:background .2s; }
-  .again-btn:hover { background:var(--green2); }
-  .again-btn.added { background:#15803D; }
-  @media (max-width:800px) { .again-row { grid-template-columns:1fr; } .again-long { display:none; } .again-btn { padding:0 18px; } }
-  /* B2: «μαζί με αυτό παίρνουν συνήθως» after an add to cart */
-  .pair { position:fixed; z-index:120; top:112px; right:max(24px, calc((100vw - 1100px) / 2 + 24px)); width:340px; background:#fff; border:1px solid #e6e6e0; border-radius:14px; box-shadow:0 12px 32px rgba(31,42,31,.18); padding:14px 16px 16px;
-    opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none;
-    transition:opacity .25s cubic-bezier(.4,0,.2,1), transform .25s cubic-bezier(.4,0,.2,1), visibility 0s linear .25s; }
-  .pair.open { opacity:1; visibility:visible; transform:none; pointer-events:auto; transition-delay:0s; }
-  .pair-head { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--green); }
-  .pair-head .ic { color:#15803D; width:20px; height:20px; }
-  .pair-x { margin-left:auto; width:44px; height:44px; margin-right:-10px; border:0; background:none; color:#555; cursor:pointer; border-radius:22px; display:grid; place-items:center; }
-  .pair-x:hover { background:var(--sand); }
-  .pair p { font-size:13px; color:#555; margin:2px 0 10px; }
-  .pair-item { display:flex; align-items:center; gap:12px; }
-  .pair-item img { width:56px; height:56px; object-fit:contain; border:1px solid #e6e6e0; border-radius:8px; flex-shrink:0; }
-  .pair-item div { flex:1; min-width:0; font-size:14px; } .pair-item b { display:block; } .pair-item span { font-size:13px; color:#555; }
-  .pair-add { min-height:44px; padding:0 14px; border:0; border-radius:22px; background:var(--cta); color:#fff; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
-  .pair-add.added { background:#15803D; }
-  @media (max-width:800px) { .pair { top:auto; bottom:12px; left:12px; right:12px; width:auto; transform:translateY(12px); } .pair.open { transform:none; } }
-  @media (prefers-reduced-motion: reduce) { .pair, .pair.open { transform:none; transition:opacity .2s, visibility 0s linear .2s; } .pair.open { transition-delay:0s; } }
-  .prod .brand { color:var(--rust); font-weight:600; font-size:14px; margin-top:12px; }
-  .prod .sub { font-size:13px; color:#555; }
-  .prod .row { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
-  .prod .price { font-size:20px; font-weight:700; }
-  .cart { background:var(--green); color:#fff; width:44px; height:44px; border-radius:8px; display:grid; place-items:center; }
-  .assist { margin:40px 0; border-radius:16px; color:#fff; padding:36px; min-height:220px;
-    background: linear-gradient(100deg, var(--green) 50%, rgba(59,74,30,0) 50%), url(img/assist.jpg) right center / 55% auto no-repeat, var(--green); }
-  .assist h2 { font-size:30px; margin:8px 0; }
-  .btn-light { display:inline-block; margin-top:16px; background:var(--cream); color:var(--text); padding:12px 22px; border-radius:24px; font-weight:600; }
-  /* ui-ux-pro-max «E-commerce»: CTA above the fold, high hierarchy, rounded 16–24px, natural shadows, 150–300ms feedback, visible focus */
-  :root { --cta:#b5553a; --ring:#15803D; }
-  body { font-size:16px; line-height:1.5; }
-  .sticky { position:sticky; top:0; z-index:50; background:var(--cream); box-shadow:0 2px 10px rgba(31,42,31,.08); }
-  .icons a { position:relative; min-width:44px; min-height:44px; display:block; }
-  .badge { position:absolute; top:-4px; right:2px; background:var(--cta); color:#fff; font-size:11px; font-weight:700; min-width:18px; height:18px; border-radius:9px; display:grid; place-items:center; }
-  .search { display:flex; align-items:center; gap:8px; padding:0 18px; }
-  .search input { border:0; outline:0; flex:1; font:inherit; font-size:15px; padding:12px 0; background:transparent; }
-  .search input::placeholder { color:#5f5f5f; }
-  .search:focus-within { border-color:var(--ring); box-shadow:0 0 0 3px rgba(21,128,61,.2); }
-  .btn-cta { display:inline-block; margin-top:20px; background:var(--cta); color:#fff; padding:14px 28px; border-radius:28px; font-weight:700; font-size:17px; box-shadow:0 6px 18px rgba(0,0,0,.25); transition:transform .2s, box-shadow .2s; }
-  .btn-cta:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.3); }
-  .cat, .prod { border-radius:18px; box-shadow:0 2px 8px rgba(59,74,30,.08); transition:transform .2s, box-shadow .2s; cursor:pointer; }
-  .cat:hover, .prod:hover { transform:translateY(-3px); box-shadow:0 10px 22px rgba(59,74,30,.16); }
-  .cart { transition:background .2s; } .cart:hover { background:var(--cta); }
-  .prod .price { font-size:22px; }
-  a:focus-visible, input:focus-visible, .prod:focus-visible { outline:3px solid var(--ring); outline-offset:2px; }
-  @media (prefers-reduced-motion: reduce) { .cat, .prod, .btn-cta { transition:none; } }
-  /* motion-design: ambient hero breath · reveal in-view + 700ms (owner's rule) · playful fly-to-cart */
-  .hero > img { animation:breathe 22s ease-in-out infinite alternate; transform-origin:65% 50%; }
-  @keyframes breathe { from { transform:scale(1); } to { transform:scale(1.08); } }
-  .reveal { opacity:0; transform:translateY(24px); transition:opacity .5s cubic-bezier(.4,0,.2,1), transform .5s cubic-bezier(.4,0,.2,1); }
-  .reveal.in { opacity:1; transform:none; }
-  .flyer { position:fixed; z-index:100; width:72px; height:72px; object-fit:contain; border-radius:12px; background:#fff; box-shadow:0 8px 20px rgba(0,0,0,.25); pointer-events:none; }
-  .badge.pop { animation:pop .35s cubic-bezier(.175,.885,.32,1.275); }
-  @keyframes pop { 0% { transform:scale(1); } 50% { transform:scale(1.6); } 100% { transform:scale(1); } }
-  .cart.added { background:#15803D; }
-  /* cart with items: a short wiggle every 8 s (0.6 s of motion, then still) */
-  .icons a.has-items b { width:fit-content; margin:0 auto; transform-origin:50% 90%; animation:wiggle 8s ease-in-out 8s infinite; }
-  @keyframes wiggle { 0%,7.5%,100% { transform:rotate(0); } 1.5% { transform:rotate(-14deg); } 3% { transform:rotate(12deg); } 4.5% { transform:rotate(-8deg); } 6% { transform:rotate(4deg); } }
-  @media (prefers-reduced-motion: reduce) { .icons a.has-items b { animation:none; } }
-  @media (prefers-reduced-motion: reduce) { .hero > img { animation:none !important; } .reveal { opacity:1; transform:none; transition:none; } }
-  .draft { position:fixed; bottom:12px; right:12px; background:var(--rust); color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; }
-  @media (max-width:800px) {
-    .wrap { padding-left:16px; padding-right:16px; }
-    /* topbar: all three messages scroll as a ticker on a phone; touch pauses it */
-    .topbar .wrap { overflow:hidden; padding:9px 0; display:block; }
-    .topbar .track { display:flex; width:max-content; animation:ticker 22s linear infinite; }
-    .topbar .track span { padding:0 28px; white-space:nowrap; }
-    .topbar .dup { display:inline; }
-    .topbar .wrap:active .track, .topbar .wrap:hover .track { animation-play-state:paused; }
-    @keyframes ticker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-    /* header: logo left, Σύνδεση/Αγαπημένα/Καλάθι always right, search on its own row */
-    header .wrap { flex-wrap:wrap; gap:10px 8px; padding:10px 16px; }
-    .logo { font-size:24px; min-height:44px; display:block; padding:8px 0; min-width:0; white-space:nowrap; }
-    .logo small { font-size:11px; letter-spacing:.5px; }
-    .icons { margin-left:auto; gap:12px; font-size:12px; flex-shrink:0; }
-    .icons a { min-width:48px; }
-    nav .wrap { padding-left:16px !important; padding-right:16px !important; }
-    .head a { min-height:44px; display:inline-flex; align-items:center; }
-    .search { order:3; flex-basis:100%; }
-    /* nav on a phone: Κατηγορίες full width, then 3 + 3:
-       Αρχική · Προϊόντα · Καλλιέργειες / Συμβουλές & Άρθρα · Προσφορές · Επικοινωνία */
-    nav .wrap { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 8px; overflow:visible; white-space:normal; padding-top:10px; padding-bottom:10px; }
-    nav a { min-height:44px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:15px; line-height:1.2; }
-    nav .on { padding-bottom:0; border-bottom:0; text-decoration:underline 3px var(--green); text-underline-offset:7px; }
-    nav a:not(:nth-child(6)) { white-space:nowrap; }
-    @media (max-width:360px) { nav a { font-size:14px; } nav .wrap { gap:6px 4px; } }
-    .cat-btn { grid-column:1 / -1; }
-    nav .wrap > a:nth-child(6) { order:4; }  /* Συμβουλές & Άρθρα → left of row 2 */
-    nav .wrap > a.offers { order:5; align-self:center; justify-self:center; min-height:44px; padding:0 16px; }
-    nav .wrap > a:nth-child(7) { order:6; } /* Επικοινωνία → right of row 2 */
-    /* only the header stays pinned on a phone; the nav scrolls away to save height */
-    .sticky { position:static; } header { position:sticky; top:0; z-index:50; background:var(--cream); box-shadow:0 2px 10px rgba(31,42,31,.08); }
-    /* phone: the photo lives inside the frame (not the whole screen), so far more of the tree shows.
-       A light JS parallax moves it within a 12% margin instead of the desktop fixed backdrop. */
-    .hero { margin:0; border-radius:0; clip-path:none; min-height:56vh; align-items:flex-end; padding:32px 0 24px; }
-    .hero::before { display:none; }
-    .hero > img { position:absolute; top:0; left:0; width:100%; height:140%; object-position:62% 50%; animation:breathe-m 10s ease-in-out infinite alternate; transform-origin:60% 40%; will-change:transform; }
-    /* phone breathing uses the separate `scale` property, so it adds to the JS parallax `transform` instead of replacing it */
-    @keyframes breathe-m { from { scale:1; } to { scale:1.12; } }
-    .hero h1 { font-size:38px; }
-    .perks .wrap { grid-template-columns:1fr 1fr; padding-top:16px; padding-bottom:16px; }
-    .head { flex-wrap:wrap; gap:4px 12px; } .head h2 { font-size:23px; }
-    .cats { grid-template-columns:repeat(3,1fr); gap:10px; } .cat p { font-size:13px; }
-    .prods { grid-template-columns:1fr 1fr; gap:12px; } .prod { padding:12px; } .prod img { height:120px; }
-    .prod .price { font-size:19px; }
-    .assist { background:var(--green); padding:24px; } .assist h2 { font-size:24px; }
-  }
-  @media (max-width:420px) {
-    .cats { grid-template-columns:1fr 1fr; }
-    .hero h1 { font-size:32px; }
-    .icons a { min-width:44px; } .icons { font-size:12px; gap:8px; }
-    .logo small { display:none; } .logo { font-size:22px; }
-  }
-  /* Lucide line icons (ISC licence), thin 1.5 stroke for a premium look */
-  .ic { width:1.15em; height:1.15em; vertical-align:-0.22em; flex-shrink:0; }
-  .icons b .ic { width:22px; height:22px; }
-  .cart .ic { width:20px; height:20px; }
-  .topbar .ic { margin-right:4px; }
-  .perks b .ic { color:var(--green2); width:20px; height:20px; margin-right:4px; }
-  .search .ic { color:#5f5f5f; width:18px; height:18px; }
-  .btn-cta .ic, .btn-light .ic, .head a .ic { margin-left:6px; }
-  nav .ic { margin-left:2px; }
-  .cat-btn .ic { margin-right:6px; }
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@600;700&display=swap">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D εκτύπωση στην Πάτρα · Δώρα με όνομα | 3DPrintCraft</title>
+  <meta name="description" content="Στούντιο 3D εκτύπωσης στην Πάτρα: μπρελόκ με όνομα, πινακίδες, φωτιστικά και δώρα κατά παραγγελία. Δες το σχέδιό σου σε 3D πριν ζητήσεις προσφορά.">
+  <!-- og:image assets/img/og-default.jpg -->
+  <!-- @head -->
+  <meta name="theme-color" content="#252831">
+  <link rel="icon" href="./favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+  <link rel="canonical" href="https://3dprintcraft.gr/">
+  <meta property="og:site_name" content="3DPrintCraft">
+  <meta property="og:locale" content="el_GR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="3D εκτύπωση στην Πάτρα · Δώρα με όνομα | 3DPrintCraft">
+  <meta property="og:description" content="Στούντιο 3D εκτύπωσης στην Πάτρα: μπρελόκ με όνομα, πινακίδες, φωτιστικά και δώρα κατά παραγγελία. Δες το σχέδιό σου σε 3D πριν ζητήσεις προσφορά.">
+  <meta property="og:url" content="https://3dprintcraft.gr/">
+  <meta property="og:image" content="https://3dprintcraft.gr/assets/img/og-default.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3D εκτύπωση στην Πάτρα · Δώρα με όνομα | 3DPrintCraft">
+  <meta name="twitter:description" content="Στούντιο 3D εκτύπωσης στην Πάτρα: μπρελόκ με όνομα, πινακίδες, φωτιστικά και δώρα κατά παραγγελία. Δες το σχέδιό σου σε 3D πριν ζητήσεις προσφορά.">
+  <link rel="preload" href="./assets/fonts/web/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/web/inter-tight-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/v6.css">
+  <script src="./assets/js/boot.js"></script>
+  <script type="module" src="./assets/js/app/site.js"></script>
+  <!-- /@head -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"3DPrintCraft","url":"https://3dprintcraft.gr/","logo":"https://3dprintcraft.gr/assets/img/logo-512.webp","address":{"@type":"PostalAddress","addressLocality":"Πάτρα","addressCountry":"GR"},"areaServed":"GR"}</script>
+  <script type="module" src="assets/js/app/home.js"></script>
+  <meta name="robots" content="noindex, nofollow">
 </head>
-<!-- impeccable-disable marquee: owner chose the Προσφορές sheen in live mode, 2 Dec 2026; it rests 82% of each 6 s cycle -->
-<body>
-<div class="topbar"><div class="wrap"><div class="track"><span><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg> Δωρεάν μεταφορικά από 80€</span><span><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg> Εξειδικευμένη υποστήριξη</span><span><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Ασφαλείς αγορές</span><span class="dup" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg> Δωρεάν μεταφορικά από 80€</span><span class="dup" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /><path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg> Εξειδικευμένη υποστήριξη</span><span class="dup" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Ασφαλείς αγορές</span></div></div></div>
-<div class="sticky"><header><div class="wrap">
-  <a class="logo" href="#">Agro<span>Store</span><small>ΓΕΩΠΟΝΙΚΑ ΠΡΟΪΟΝΤΑ &amp; ΛΥΣΕΙΣ</small></a>
-  <label class="search"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg> <input type="search" aria-label="Αναζήτηση" placeholder="Αναζήτηση προϊόντων, εταιρειών, καλλιεργειών…"></label>
-  <div class="icons"><a href="#"><b><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg></b>Σύνδεση</a><a href="#"><b><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></b>Αγαπημένα</a><a href="#" aria-label="Καλάθι, 2 προϊόντα"><b><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></b>Καλάθι<span class="badge">2</span></a></div>
-</div></header>
-<nav><div class="wrap">
-  <a class="cat-btn" href="#"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg> Κατηγορίες</a><a class="on" href="#">Αρχική</a><a href="#">Προϊόντα</a><a href="#">Καλλιέργειες <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></a>
-  <a class="offers" href="#">Προσφορές</a>
-  <a href="#">Συμβουλές &amp; Άρθρα</a><a href="#">Επικοινωνία</a>
-</div></nav></div>
-<div class="hero"><img src="img/hero.jpg" srcset="img/hero-m.jpg 1200w, img/hero.jpg 1774w" sizes="(max-width:800px) 1200px, 100vw" alt=""><div class="wrap">
-  <h1>Καλλιεργούμε<br>το αύριο.</h1>
-  <p>Όλα όσα χρειάζεσαι για την καλλιέργειά σου, σε ένα μέρος.</p>
-  <a class="btn-cta" href="#">Ανακάλυψε τα προϊόντα <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-</div></div>
-<div class="perks"><div class="wrap">
-  <div><b><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /><path d="M5 21h14" /></svg> Μεγάλη γκάμα προϊόντων</b>για επαγγελματίες &amp; ερασιτέχνες</div>
-  <div><b><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg> Γρήγορη αποστολή</b>σε όλη την Ελλάδα</div>
-  <div><b><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /><path d="M21 16v2a4 4 0 0 1-4 4h-5" /></svg> Ψηφιακός βοηθός</b>για συμβουλές καλλιέργειας</div>
-  <div><b><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Ασφαλείς αγορές</b>και αξιόπιστη εξυπηρέτηση</div>
-</div></div>
-<div class="wrap">
-  <!-- R1 (2 Dec 2026): repeat purchases, one tap back into the cart. A signed-in customer's history; sample data in this mockup -->
-  <section class="again" aria-labelledby="again-h">
-    <div class="head"><h2 id="again-h">Αγοράζεις συχνά</h2><a href="#">Οι παραγγελίες μου</a></div>
-    <div class="again-row">
-      <div class="again-item" data-name="YaraMila Complex"><img src="img/p1.jpg" width="64" height="64" alt=""><div class="again-text"><b>YaraMila Complex 25kg</b><span>Τελευταία φορά 12 Οκτ · 39,90 €</span></div><button class="again-btn" type="button">Ξανά<span class="again-long"> στο καλάθι</span></button></div>
-      <div class="again-item" data-name="Σωλήνας Άρδευσης"><img src="img/p4.jpg" width="64" height="64" alt=""><div class="again-text"><b>Σωλήνας σταγόνας 100m</b><span>Κάθε ~2 μήνες · 24,90 €</span></div><button class="again-btn" type="button">Ξανά<span class="again-long"> στο καλάθι</span></button></div>
-      <div class="again-item" data-name="Σπόρος Ντομάτας"><img src="img/p2.jpg" width="64" height="64" alt=""><div class="again-text"><b>Σπόρος Ντομάτας F1</b><span>Τελευταία φορά Μάρ · 48,00 €</span></div><button class="again-btn" type="button">Ξανά<span class="again-long"> στο καλάθι</span></button></div>
+<body class="home" id="top" data-continue="home">
+<!-- @header consumer current=home -->
+<a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
+<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./index.html" aria-label="3DPrintCraft — αρχική">
+      <img src="./assets/img/logo-badge-96.webp" srcset="./assets/img/logo-badge-96.webp 1x, ./assets/img/logo-badge-192.webp 2x" width="44" height="44" alt="">
+      <span><span class="brand-name">3DPrint<span>Craft</span></span><span class="brand-sub">Στούντιο · Πάτρα</span></span>
+    </a>
+    <nav class="nav" aria-label="Κύρια πλοήγηση"><a href="./shop.html">Κατάστημα</a><a href="./customizer.html">Στούντιο</a><a href="./services/3d-printing.html">3D εκτύπωση</a><a href="./index.html#scene-making">Πώς φτιάχνεται</a><a href="./contact.html">Επικοινωνία</a></nav>
+    <div class="header-actions">
+      <span class="header-social"><a class="social-btn" href="https://www.instagram.com/3dprintcraft/" target="_blank" rel="noopener" aria-label="Instagram @3dprintcraft (ανοίγει σε νέα καρτέλα)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="social-btn" href="https://www.tiktok.com/@3d.print_craft" target="_blank" rel="noopener" aria-label="TikTok @3d.print_craft (ανοίγει σε νέα καρτέλα)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></span>
+      <a class="btn btn--primary btn--small header-cta" href="./customizer.html">Φτιάξε το δικό σου <span class="arrow" aria-hidden="true">↗</span></a>
+       <button class="list-trigger" type="button" data-drawer-open aria-haspopup="dialog"><span class="visually-hidden" data-list-label>Λίστα αιτήματος, 0 αντικείμενα</span><svg class="list-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17h-11v-14h-2"/><path d="M6 5l14 1l-1 7h-13"/></svg><span class="list-count" data-list-count data-empty="true" aria-hidden="true">0</span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Άνοιγμα μενού" data-menu-toggle><span class="bars" aria-hidden="true"></span></button>
     </div>
-  </section>
-  <section>
-    <div class="head"><h2>Αγόρασε ανά κατηγορία</h2><a href="#">Όλες οι κατηγορίες <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
-    <div class="cats">
-      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat1.jpg" alt=""><p>Λιπάσματα</p></a>
-      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat2.jpg" alt=""><p>Σπόροι</p></a>
-      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat3.jpg" alt=""><p>Φυτοπροστασία</p></a>
-      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat4.jpg" alt=""><p>Άρδευση</p></a>
-      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat5.jpg" alt=""><p>Εργαλεία</p></a>
-      <a class="cat" href="#"><img loading="lazy" width="160" height="100" src="img/cat6.jpg" alt=""><p>Χώματα &amp; Υποστρώματα</p></a>
-    </div>
-  </section>
-  <section>
-    <div class="head"><h2>Προτεινόμενα προϊόντα</h2><a href="#">Δες περισσότερα <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
-    <div class="prods">
-      <div class="prod"><div class="prod-3d" data-shape="bag" data-tex="img/p1.jpg" data-crop="0.21,0.02,0.79,0.98"><img loading="lazy" width="200" height="150" src="img/p1.jpg" alt="YaraMila Complex"></div><div class="brand">YaraMila Complex</div><div class="sub">Λίπασμα 12-11-18 (25kg)</div><div class="row"><span class="price">39,90 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
-      <div class="prod"><div class="prod-3d" data-shape="pouch" data-tex="img/p2.jpg" data-crop="0.25,0.01,0.76,0.98"><img loading="lazy" width="200" height="150" src="img/p2.jpg" alt="Σπόρος Ντομάτας"></div><div class="brand">Σπόρος Ντομάτας</div><div class="sub">Hybrid F1 (1000 σπόροι)</div><div class="row"><span class="price">48,00 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
-      <div class="prod"><div class="prod-3d" data-shape="bottle" data-tex="img/p3.jpg" data-crop="0.31,0.04,0.70,0.74"><img loading="lazy" width="200" height="150" src="img/p3.jpg" alt="Score 250 EC"></div><div class="brand">Score 250 EC</div><div class="sub">Μυκητοκτόνο (1lt) · μόνο παραλαβή</div><div class="row"><span class="price">32,50 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
-      <div class="prod"><div class="prod-3d" data-shape="coil" data-tex="img/p4.jpg"><img loading="lazy" width="200" height="150" src="img/p4.jpg" alt="Σωλήνας Άρδευσης"></div><div class="brand">Σωλήνας Άρδευσης</div><div class="sub">σταγόνας 16mm (100m)</div><div class="row"><span class="price">24,90 €</span><a class="cart" href="#" aria-label="Στο καλάθι"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></svg></a></div></div>
-    </div>
-  </section>
-  <div class="assist">
-    <small>ΨΗΦΙΑΚΟΣ ΒΟΗΘΟΣ</small>
-    <h2>Ο έξυπνος σύμβουλος<br>για την καλλιέργειά σου.</h2>
-    <p>Ρώτησε, πάρε εξατομικευμένες προτάσεις και λύσεις για τα φυτά και την παραγωγή σου.</p>
-    <a class="btn-light" href="#">Ρώτησε τον ψηφιακό βοηθό <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
   </div>
-</div>
-<!-- B2 (2 Dec 2026): after an add to cart, suggest what is usually bought with it -->
-<div class="pair" role="region" aria-label="Προτάσεις για το καλάθι" aria-live="polite">
-  <div class="pair-head"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span class="pair-added">Προστέθηκε στο καλάθι</span>
-    <button class="pair-x" type="button" aria-label="Κλείσιμο"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></div>
-  <p>Μαζί με αυτό παίρνουν συνήθως:</p>
-  <div class="pair-item"><img src="img/p4.jpg" width="56" height="56" alt=""><div><b class="pair-name">Σωλήνας Άρδευσης</b><span class="pair-price">24,90 €</span></div><button class="pair-add" type="button">Προσθήκη</button></div>
-</div>
-<div class="draft">Πρόχειρο</div>
-<script>
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.__motion = []; var log = function (l) { __motion.push([l, Math.round(performance.now())]); };
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Μενού" data-mobile-nav hidden>
+  <a href="./shop.html">Κατάστημα <span aria-hidden="true">→</span></a>
+  <a href="./customizer.html">Στούντιο <span aria-hidden="true">→</span></a>
+  <a href="./services/3d-printing.html">3D εκτύπωση <span aria-hidden="true">→</span></a>
+  <a href="./index.html#scene-making">Πώς φτιάχνεται <span aria-hidden="true">→</span></a>
+  <a href="./contact.html">Επικοινωνία <span aria-hidden="true">→</span></a>
+  <a class="btn btn--primary" href="./customizer.html">Φτιάξε το δικό σου</a>
+  <div class="mobile-social"><a class="social-btn" href="https://www.instagram.com/3dprintcraft/" target="_blank" rel="noopener" aria-label="Instagram @3dprintcraft (ανοίγει σε νέα καρτέλα)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="social-btn" href="https://www.tiktok.com/@3d.print_craft" target="_blank" rel="noopener" aria-label="TikTok @3d.print_craft (ανοίγει σε νέα καρτέλα)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div>
+</nav>
+<nav class="audience" aria-label="Για ιδιώτες ή για επιχειρήσεις"><div class="container"><div class="audience__seg"><a href="./index.html" aria-current="page">Για ιδιώτες</a><a href="./business/index.html">Για επιχειρήσεις</a></div></div></nav>
+<!-- /@header -->
 
-  // Reveal: each grid rises in when it is in view, 700 ms later, cards staggered 80 ms
-  var groups = document.querySelectorAll('.cats, .prods, .assist'); // nothing above the fold: never animate on load
-  groups.forEach(function (g) {
-    var items = g.matches('.assist') ? [g] : Array.prototype.slice.call(g.children);
-    items.forEach(function (el, i) { el.classList.add('reveal'); el.style.transitionDelay = (i * 80) + 'ms'; });
-  });
-  if (reduce) return;
+<!-- The 3D world: one fixed canvas behind the page. Decorative; every scene below is complete text. -->
+<div class="world" data-world aria-hidden="true"></div>
 
-  // Phone parallax: the hero photo drifts up to 12% of the frame as the frame scrolls
-  var hero = document.querySelector('.hero'), heroImg = hero.querySelector('img'), phone = matchMedia('(max-width:800px)');
-  var ticking = false;
-  function drift() {
-    ticking = false;
-    if (!phone.matches) { heroImg.style.transform = ''; return; }
-    // progress 0 → 1 across the hero's whole pass through the screen; the photo slides through its 40% spare height
-    var r = hero.getBoundingClientRect(), vh = innerHeight;
-    // full slide happens between "hero top at 85% of the screen" and "hero half gone", so the move is visible
-    var start = vh * 0.85, end = -r.height * 0.5;
-    var p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
-    var spare = heroImg.offsetHeight - r.height;
-    heroImg.style.transform = 'translate3d(0,' + (-p * spare).toFixed(1) + 'px,0)';
-  }
-  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
-  phone.addEventListener('change', drift); drift();
+<main id="main">
 
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target); log('seen ' + e.target.className);
-      setTimeout(function () {
-        (e.target.matches('.assist') ? [e.target] : Array.prototype.slice.call(e.target.children))
-          .forEach(function (el) { el.classList.add('in'); });
-        log('revealed ' + e.target.className);
-      }, 700);
-    });
-  }, { threshold: 0.2 });
-  groups.forEach(function (g) { io.observe(g); });
+  <!-- ============ SCENE 01 — ENTER THE WORKSHOP ============ -->
+  <section class="scene hero" id="scene-hero" aria-labelledby="hero-title">
+    <div class="container scene__inner">
+      <div class="scene__stage" aria-hidden="true"></div>
+      <div class="scene__copy">
+        <p class="eyebrow">Στούντιο 3D εκτύπωσης · Πάτρα</p>
+        <h1 class="display hero-title" id="hero-title">
+          <span class="line"><span>Οι ιδέες</span></span>
+          <span class="line"><span>παίρνουν</span></span>
+          <span class="line"><span>μορφή<span class="dot">.</span></span></span>
+        </h1>
+        <p class="hero-lead">Από τη φαντασία στο ψηφιακό σχέδιο, κι από εκεί σε κάτι που κρατάς στο χέρι.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#scene-universe">Εξερεύνησε τις δημιουργίες <span class="arrow" aria-hidden="true">↘</span></a>
+          <a class="btn btn--ghost" href="customizer.html">Φτιάξε το δικό σου</a>
+        </div>
+        <a class="scroll-cue" href="#scene-layers"><i aria-hidden="true"></i> Μπες στο εργαστήριο</a>
+        <figure class="scene__visual-fallback">
+          <!-- @img 15-zeta-heart-keychain-03 "Μπρελόκ ZETA με λιλά γράμματα στο χέρι" (min-width:_960px)_560px,_92vw --><img src="./assets/img/photos/15-zeta-heart-keychain-03-1200.webp" srcset="./assets/img/photos/15-zeta-heart-keychain-03-640.webp 640w, ./assets/img/photos/15-zeta-heart-keychain-03-1200.webp 1200w" sizes="(min-width: 960px) 560px, 92vw" width="1744" height="2336" alt="Μπρελόκ ZETA με λιλά γράμματα στο χέρι" loading="lazy" decoding="async"><!-- /@img -->
+        </figure>
+      </div>
+    </div>
+  </section>
 
-})();
+  <!-- ============ SCENE 02 — DIGITAL TO PHYSICAL ============ -->
+  <section class="scene scene--tall scene--right" id="scene-layers" aria-labelledby="layers-title">
+    <div class="container scene__inner">
+      <div class="scene__stage" aria-hidden="true"></div>
+      <div class="scene__copy scene__copy--panel">
+        <p class="scene__index"><b>02</b> Από το ψηφιακό στο υλικό</p>
+        <h2 class="h2" id="layers-title">Κάθε αντικείμενο είναι εκατοντάδες λεπτές στρώσεις.</h2>
+        <p class="lead" style="margin-top:16px">Ο εκτυπωτής δεν σκαλίζει — χτίζει. Λιώνει νήμα και το απλώνει στρώση τη στρώση, 0,2 χιλιοστά τη φορά. Κύλισε και δες το μπρελόκ να χωρίζεται στα μέρη του και να ξαναχτίζεται.</p>
+        <ol class="layer-steps">
+          <li data-layer-step class="is-active"><b>01</b> Το ψηφιακό μοντέλο χωρίζεται σε μέρη</li>
+          <li data-layer-step><b>02</b> Το πρόγραμμα τεμαχισμού το κόβει σε οριζόντιες στρώσεις</li>
+          <li data-layer-step><b>03</b> Η εκτύπωση χτίζει από κάτω προς τα πάνω</li>
+          <li data-layer-step><b>04</b> Έτοιμο: δύο χρώματα, ένα κομμάτι</li>
+        </ol>
+        <div class="layer-meter" aria-hidden="true">
+          <div class="layer-meter__row"><span>Στρώση</span><output data-layer-out>0 / 20</output></div>
+          <div class="layer-meter__bar" data-layer-meter><span></span></div>
+        </div>
+        <figure class="scene__visual-fallback">
+          <!-- @img 12-logo-bag-tag-05 "Κοντινό σε τυπωμένα ανάγλυφα γράμματα: φαίνονται οι οριζόντιες στρώσεις" (min-width:_960px)_560px,_92vw --><img src="./assets/img/photos/12-logo-bag-tag-05-640.webp" srcset="./assets/img/photos/12-logo-bag-tag-05-640.webp 640w" sizes="(min-width: 960px) 560px, 92vw" width="1178" height="1584" alt="Κοντινό σε τυπωμένα ανάγλυφα γράμματα: φαίνονται οι οριζόντιες στρώσεις" loading="lazy" decoding="async"><!-- /@img -->
+        </figure>
+      </div>
+    </div>
+  </section>
 
-// Cart: fly-to-cart, R1 «Ξανά στο καλάθι» and B2 «μαζί με αυτό». Runs with reduced motion too (no flight then).
-(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var log = function (l) { (window.__motion = window.__motion || []).push([l, Math.round(performance.now())]); };
-  var badge = document.querySelector('.badge'), count = parseInt(badge.textContent, 10);
-  var cartIcon = badge.parentNode;
-  if (count > 0) cartIcon.classList.add('has-items');
+  <!-- ============ SCENE 03 — CUSTOMISATION STUDIO ============ -->
+  <section class="scene scene--tall" id="scene-custom" aria-labelledby="custom-title">
+    <div class="container scene__inner">
+      <div class="scene__stage" aria-hidden="true"></div>
+      <div class="scene__copy scene__copy--panel">
+        <p class="scene__index"><b>03</b> Στούντιο σχεδίασης</p>
+        <h2 class="h2" id="custom-title">Το ίδιο αντικείμενο. Κάθε φορά δικό σου.</h2>
+        <p class="lead" style="margin-top:16px">Γραμματοσειρά, χρώμα, σχήμα. Κάθε επιλογή αλλάζει το μοντέλο αμέσως, με πραγματικά 3D γράμματα — και ό,τι βλέπεις είναι αυτό που ελέγχουμε πριν την εκτύπωση.</p>
+        <ol class="custom-steps">
+          <li data-custom-step class="is-active"><strong>Γραμματοσειρά</strong>Γεωμετρική, στρογγυλεμένη ή με πατούρες — με ελληνικά και τόνους.</li>
+          <li data-custom-step><strong>Χρώμα</strong>Βάση και γράμματα σε διαφορετικό νήμα, από 11 χρώματα.</li>
+          <li data-custom-step><strong>Σχήμα</strong>Μπρελόκ, έμβλημα, πινακίδα γραφείου ή αψίδα.</li>
+        </ol>
+        <div class="name-try">
+          <label for="name-try">Δοκίμασε το όνομά σου</label>
+          <div class="name-try__row">
+            <input class="input" id="name-try" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="π.χ. ΑΝΝΑ" data-name-try aria-describedby="name-try-readout">
+            <a class="btn btn--dark" href="customizer.html" data-name-studio>Στο Στούντιο σχεδίασης <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="field-hint" id="name-try-readout" data-custom-readout aria-live="polite">Το όνομα εμφανίζεται στο μοντέλο δίπλα.</p>
+        </div>
+        <figure class="scene__visual-fallback">
+          <!-- @img 16-christiana-keychain "Μπρελόκ Christiana με κόκκινα καλλιγραφικά γράμματα σε λευκή βάση" (min-width:_960px)_560px,_92vw --><img src="./assets/img/photos/16-christiana-keychain-1200.webp" srcset="./assets/img/photos/16-christiana-keychain-640.webp 640w, ./assets/img/photos/16-christiana-keychain-1200.webp 1200w" sizes="(min-width: 960px) 560px, 92vw" width="1439" height="1051" alt="Μπρελόκ Christiana με κόκκινα καλλιγραφικά γράμματα σε λευκή βάση" loading="lazy" decoding="async"><!-- /@img -->
+        </figure>
+      </div>
+    </div>
+  </section>
 
-  // product facts read from the cards, so the panel never disagrees with the grid
-  var products = {};
-  document.querySelectorAll('.prod').forEach(function (p) {
-    var name = p.querySelector('.brand').textContent.trim();
-    products[name] = { img: p.querySelector('img').getAttribute('src'), price: p.querySelector('.price').textContent.trim() };
-  });
-  // usually bought together (sample pairs; a real shop takes these from its order history)
-  var pairs = {
-    'YaraMila Complex': 'Σωλήνας Άρδευσης',
-    'Σπόρος Ντομάτας': 'YaraMila Complex',
-    'Score 250 EC': 'Σπόρος Ντομάτας',
-    'Σωλήνας Άρδευσης': 'Σπόρος Ντομάτας'
-  };
+  <!-- ============ SCENE 04 — PRODUCT UNIVERSE ============ -->
+  <!-- Vertical on every screen (owner, 7 Dec). Desktop: the 3D stage stays put on the left while
+       the cards scroll up on the right. Phones: heading, the stage, then the cards in one column. -->
+  <section class="scene universe" id="scene-universe" aria-labelledby="universe-title">
+    <div class="container collection">
+      <div class="universe__head">
+        <p class="scene__index"><b>04</b> Η συλλογή</p>
+        <h2 class="h2" id="universe-title" style="max-width:14ch">Μικρά αντικείμενα. Ένα σύμπαν επιλογών.</h2>
+        <p class="rail-hint">Κάθε κάρτα οδηγεί στη σελίδα του προϊόντος.</p>
+      </div>
+      <div class="collection__stage" aria-hidden="true"></div>
+      <div class="rail">
+<!-- @rail -->
+<a class="rail-card" href="./products/personalized-keychain.html" data-rail-card data-model="keychain" data-model-options="{&quot;text&quot;:&quot;ΖΩΗ&quot;,&quot;base&quot;:&quot;black&quot;,&quot;letters&quot;:&quot;lilac&quot;}">
+  <div class="rail-card__media"><img src="./assets/img/photos/15-zeta-heart-keychain-01-1200.webp" srcset="./assets/img/photos/15-zeta-heart-keychain-01-640.webp 640w, ./assets/img/photos/15-zeta-heart-keychain-01-1200.webp 1200w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="1744" height="2336" alt="Μπρελόκ ZETA με λιλά γράμματα πάνω σε μαύρη βάση και μεταλλικό κρίκο" loading="lazy" decoding="async"></div>
+  <span class="rail-card__num">01</span>
+  <div class="rail-card__body"><h3>Μπρελόκ με όνομα</h3><p>Δύο στρώσεις: μια βάση που ακολουθεί το περίγραμμα των γραμμάτων και τα γράμματα από πάνω, σε δεύτερο χρώμα.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
+</a>
+<a class="rail-card" href="./products/layered-crest.html" data-rail-card data-model="crest" data-model-options="{&quot;text&quot;:&quot;Κ·Μ&quot;,&quot;base&quot;:&quot;graphite&quot;,&quot;letters&quot;:&quot;stone&quot;,&quot;accent&quot;:&quot;cobalt&quot;}">
+  <div class="rail-card__media"><img src="./assets/img/photos/12-logo-bag-tag-07-640.webp" srcset="./assets/img/photos/12-logo-bag-tag-07-640.webp 640w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="1178" height="1584" alt="Λεπτομέρεια πολυεπίπεδης ετικέτας: μπλε, λευκή και μαύρη στρώση" loading="lazy" decoding="async"></div>
+  <span class="rail-card__num">02</span>
+  <div class="rail-card__body"><h3>Πολυεπίπεδο έμβλημα</h3><p>Ασπίδα σε τρεις στρώσεις — περίγραμμα, σώμα, κεντρικό πάνελ — με αρχικά ή σύντομο μήνυμα.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
+</a>
+<a class="rail-card" href="./products/orbit-desk-sign.html" data-rail-card data-model="desk" data-model-options="{&quot;text&quot;:&quot;ΕΛΕΝΗ&quot;,&quot;subline&quot;:&quot;STUDIO&quot;,&quot;base&quot;:&quot;stone&quot;,&quot;letters&quot;:&quot;graphite&quot;,&quot;accent&quot;:&quot;cobalt&quot;}">
+  <div class="rail-card__media"><img src="./assets/img/renders/desk.webp" width="900" height="900" alt="3D προεπισκόπηση: Επιτραπέζια πινακίδα Orbit" loading="lazy" decoding="async"><span class="media-note">3D προεπισκόπηση</span></div>
+  <span class="rail-card__num">03</span>
+  <div class="rail-card__body"><h3>Επιτραπέζια πινακίδα Orbit</h3><p>Πινακίδα για το γραφείο με ανάγλυφο όνομα, δεύτερη γραμμή και διακοσμητική τροχιά.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
+</a>
+<a class="rail-card" href="./products/architectural-arch.html" data-rail-card data-model="arch" data-model-options="{&quot;text&quot;:&quot;ΣΠΙΤΙ&quot;,&quot;subline&quot;:&quot;EST. 2026&quot;,&quot;base&quot;:&quot;graphite&quot;,&quot;letters&quot;:&quot;stone&quot;,&quot;accent&quot;:&quot;sand&quot;}">
+  <div class="rail-card__media"><img src="./assets/img/renders/arch.webp" width="900" height="900" alt="3D προεπισκόπηση: Αψίδα με όνομα" loading="lazy" decoding="async"><span class="media-note">3D προεπισκόπηση</span></div>
+  <span class="rail-card__num">04</span>
+  <div class="rail-card__body"><h3>Αψίδα με όνομα</h3><p>Αψιδωτό πλαίσιο με βάθος, για πόρτα, είσοδο ή ράφι.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
+</a>
+<a class="rail-card" href="./products/coaster-set.html" data-rail-card data-model="coaster" data-model-options="{&quot;base&quot;:&quot;stone&quot;,&quot;accent&quot;:&quot;black&quot;}">
+  <div class="rail-card__media"><img src="./assets/img/photos/03-mannequin-coasters-640.webp" srcset="./assets/img/photos/03-mannequin-coasters-640.webp 640w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="900" height="1188" alt="Στοίβα από λευκά σουβέρ με μαύρο σχέδιο χειλιών μέσα σε μαύρη στρογγυλή βάση" loading="lazy" decoding="async"></div>
+  <span class="rail-card__num">05</span>
+  <div class="rail-card__body"><h3>Σετ σουβέρ με βάση</h3><p>Στοίβα σουβέρ σε ανοιχτή βάση, με ανάγλυφο σχέδιο ή λογότυπο σε δεύτερο χρώμα.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
+</a>
+<a class="rail-card" href="./products/pendant-lamp.html" data-rail-card data-model="pendant" data-model-options="{&quot;base&quot;:&quot;translucent&quot;}">
+  <div class="rail-card__media"><img src="./assets/img/photos/04-pendant-lamp-warm-640.webp" srcset="./assets/img/photos/04-pendant-lamp-warm-640.webp 640w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="872" height="760" alt="Αναμμένο κρεμαστό φωτιστικό σε κωνικό σχήμα με ζεστό φως που περνάει από τις στρώσεις" loading="lazy" decoding="async"></div>
+  <span class="rail-card__num">06</span>
+  <div class="rail-card__body"><h3>Κρεμαστό φωτιστικό</h3><p>Ημιδιάφανο καπέλο φωτιστικού: όταν ανάβει, οι στρώσεις της εκτύπωσης γίνονται το σχέδιο.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
+</a>
+<a class="rail-card" href="./products/lithophane-lamp.html" data-rail-card data-model="lithophane" data-model-options="{&quot;base&quot;:&quot;translucent&quot;,&quot;accent&quot;:&quot;graphite&quot;}">
+  <div class="rail-card__media"><img src="./assets/img/renders/lithophane.webp" width="900" height="900" alt="3D προεπισκόπηση: Φωτιστικό λιθοφάνειας" loading="lazy" decoding="async"><span class="media-note">3D προεπισκόπηση</span></div>
+  <span class="rail-card__num">07</span>
+  <div class="rail-card__body"><h3>Φωτιστικό λιθοφάνειας</h3><p>Η φωτογραφία σου τυπωμένη σε ανάγλυφο: σκοτεινή όταν είναι σβηστό, εμφανίζεται όταν ανάβει.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
+</a>
+<a class="rail-card" href="./products/rose-bear.html" data-rail-card>
+  <div class="rail-card__media"><img src="./assets/img/photos/28-rose-bear-gift-640.webp" srcset="./assets/img/photos/28-rose-bear-gift-640.webp 640w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="922" height="1152" alt="Κόκκινο αρκουδάκι φτιαγμένο από μικρά τυπωμένα τριαντάφυλλα, σε κουτί με κόκκινη κορδέλα" loading="lazy" decoding="async"></div>
+  <span class="rail-card__num">08</span>
+  <div class="rail-card__body"><h3>Αρκουδάκι από τριαντάφυλλα</h3><p>Ένα αρκουδάκι από εκατοντάδες μικρά τριαντάφυλλα, σε κουτί δώρου.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
+</a>
+<a class="rail-card" href="./products/love-hearts.html" data-rail-card>
+  <div class="rail-card__media"><img src="./assets/img/photos/27-love-hearts-decor-640.webp" srcset="./assets/img/photos/27-love-hearts-decor-640.webp 640w" sizes="(min-width: 960px) 340px, (min-width: 600px) 46vw, 36vw" width="922" height="1152" alt="Κόκκινες τυπωμένες καρδιές και η λέξη Love σε γραφή, πάνω σε ροζ φόντο με τριαντάφυλλα" loading="lazy" decoding="async"></div>
+  <span class="rail-card__num">09</span>
+  <div class="rail-card__body"><h3>Διακοσμητικές καρδιές</h3><p>Καρδιές και καλλιγραφικές λέξεις για τραπέζι, κουτί δώρου ή εκδήλωση.</p><span class="rail-card__go">Δες το προϊόν →</span></div>
+</a>
+<!-- /@rail -->
+      </div>
+      <a class="text-link collection__all" href="shop.html">Όλο το κατάστημα →</a>
+    </div>
+  </section>
 
-  // the product photo arcs to the header cart, the badge pops +1, then done() runs
-  function addToCart(img, button, done) {
-    var landed = function () {
-      badge.textContent = ++count; cartIcon.classList.add('has-items');
-      cartIcon.setAttribute('aria-label', 'Καλάθι, ' + count + ' προϊόντα');
-      badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
-      button.classList.add('added'); setTimeout(function () { button.classList.remove('added'); }, 900);
-      log('landed, badge ' + count);
-      if (done) done();
-    };
-    if (reduce) { landed(); return; }
-    var a = img.getBoundingClientRect(), b = cartIcon.getBoundingClientRect();
-    var f = img.cloneNode(); f.className = 'flyer'; f.removeAttribute('loading'); f.removeAttribute('width'); f.removeAttribute('height');
-    f.style.left = (a.left + a.width / 2 - 36) + 'px'; f.style.top = (a.top + a.height / 2 - 36) + 'px';
-    document.body.appendChild(f);
-    var dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    log('fly start');
-    f.animate([
-      { transform: 'translate(0,0) scale(1)', opacity: 1 },
-      { transform: 'translate(' + dx * 0.45 + 'px,' + (dy * 0.45 - 90) + 'px) scale(.8)', opacity: 1, offset: .5 },
-      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.2)', opacity: .4 }
-    ], { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = function () { f.remove(); landed(); };
-  }
+  <!-- ============ SCENE 05 — THE MAKING ============ -->
+  <section class="scene making" id="scene-making" aria-labelledby="making-title">
+    <div class="making-panel">
+      <div class="container" style="padding-top:clamp(64px,10vw,128px)">
+        <p class="scene__index"><b>05</b> Πώς φτιάχνεται</p>
+        <h2 class="h2" id="making-title" style="max-width:18ch">Στρώση τη στρώση, στο εργαστήριο στην Πάτρα.</h2>
+        <p class="lead" style="margin-top:16px">Κάθε κομμάτι τυπώνεται κατόπιν παραγγελίας. Ελέγχουμε το σχέδιο, διαλέγουμε υλικό και θερμοκρασία, και το παρακολουθούμε μέχρι την τελευταία στρώση.</p>
+      </div>
+    </div>
+    <div class="container print-stage" aria-hidden="true">
+      <div class="print-hud"><span>Στρώση <output data-print-layer>0 / 240</output></span><span>Πρόοδος <output data-print-pct>0%</output></span></div>
+    </div>
+    <div class="making-panel">
+      <div class="container" style="padding-bottom:clamp(64px,10vw,128px)">
+        <div class="making-grid">
+          <figure class="making-card reveal">
+            <!-- @img 12-logo-bag-tag-08 "Δάχτυλο αγγίζει τις στρώσεις ενός πολυεπίπεδου πολυεπίπεδης ετικέτας" (min-width:_1100px)_45vw,_92vw --><img src="./assets/img/photos/12-logo-bag-tag-08-640.webp" srcset="./assets/img/photos/12-logo-bag-tag-08-640.webp 640w" sizes="(min-width: 1100px) 45vw, 92vw" width="1178" height="1584" alt="Δάχτυλο αγγίζει τις στρώσεις ενός πολυεπίπεδου πολυεπίπεδης ετικέτας" loading="lazy" decoding="async"><!-- /@img -->
+            <figcaption><b>Τρεις στρώσεις, τρία χρώματα.</b> Χωρίς βαφή: το χρώμα είναι το ίδιο το νήμα.</figcaption>
+          </figure>
+          <figure class="making-card reveal">
+            <!-- @img 08-nfc-stand-elia-02 "Το πλάι μιας τυπωμένης βάσης, φαίνονται οι στρώσεις" (min-width:_1100px)_25vw,_46vw --><img src="./assets/img/photos/08-nfc-stand-elia-02-1200.webp" srcset="./assets/img/photos/08-nfc-stand-elia-02-640.webp 640w, ./assets/img/photos/08-nfc-stand-elia-02-1200.webp 1200w" sizes="(min-width: 1100px) 25vw, 46vw" width="1744" height="2336" alt="Το πλάι μιας τυπωμένης βάσης, φαίνονται οι στρώσεις" loading="lazy" decoding="async"><!-- /@img -->
+            <figcaption><b>0,2 mm</b> ανά στρώση.</figcaption>
+          </figure>
+          <figure class="making-card reveal">
+            <!-- @img 05-pendant-lamp-white-02 "Ραβδώσεις ημιδιάφανου φωτιστικού από κοντά" (min-width:_1100px)_25vw,_46vw --><img src="./assets/img/photos/05-pendant-lamp-white-02-1200.webp" srcset="./assets/img/photos/05-pendant-lamp-white-02-640.webp 640w, ./assets/img/photos/05-pendant-lamp-white-02-1200.webp 1200w" sizes="(min-width: 1100px) 25vw, 46vw" width="1744" height="2336" alt="Ραβδώσεις ημιδιάφανου φωτιστικού από κοντά" loading="lazy" decoding="async"><!-- /@img -->
+            <figcaption><b>Ημιδιάφανο νήμα:</b> το φως περνά από κάθε στρώση.</figcaption>
+          </figure>
+          <!-- @aislot p5-nozzle pexels-20877033 "Ακροφύσιο εκτυπωτή στο σκοτάδι, η κεφαλή εκτύπωσης σε πρώτο πλάνο" (min-width:_1100px)_25vw,_46vw "Ο εκτυπωτής. Φωτογραφία: Matheus Bertelli / Pexels." making-card_reveal --><figure class="making-card reveal"><img src="./assets/img/photos/pexels-20877033-1200.webp" srcset="./assets/img/photos/pexels-20877033-640.webp 640w, ./assets/img/photos/pexels-20877033-1200.webp 1200w, ./assets/img/photos/pexels-20877033-1800.webp 1800w" sizes="(min-width: 1100px) 25vw, 46vw" width="2400" height="1600" alt="Ακροφύσιο εκτυπωτή στο σκοτάδι, η κεφαλή εκτύπωσης σε πρώτο πλάνο" loading="lazy" decoding="async"><figcaption>Ο εκτυπωτής. Φωτογραφία: Matheus Bertelli / Pexels.</figcaption></figure><!-- /@aislot -->
+          <figure class="making-card reveal">
+            <!-- @img 15-zeta-heart-keychain-01 "Έτοιμο μπρελόκ ZETA με μεταλλικό κρίκο" (min-width:_1100px)_25vw,_46vw --><img src="./assets/img/photos/15-zeta-heart-keychain-01-1200.webp" srcset="./assets/img/photos/15-zeta-heart-keychain-01-640.webp 640w, ./assets/img/photos/15-zeta-heart-keychain-01-1200.webp 1200w" sizes="(min-width: 1100px) 25vw, 46vw" width="1744" height="2336" alt="Έτοιμο μπρελόκ ZETA με μεταλλικό κρίκο" loading="lazy" decoding="async"><!-- /@img -->
+            <figcaption><b>Έτοιμο.</b> Ελέγχεται και φεύγει για όλη την Ελλάδα.</figcaption>
+          </figure>
+        </div>
+        <h3 class="h3" style="margin-top:clamp(56px,8vw,96px)">Τα υλικά</h3>
+        <!-- @aislot p3-filament - "Καρούλια νήματος σε διάφορα χρώματα, από πάνω" (min-width:_960px)_1200px,_92vw "" figure_figure--strip --><!-- /@aislot -->
+        <div class="materials">
+          <article class="material"><div class="sw-row"><i style="background:#ECEAE2"></i><i style="background:#2F5BFF"></i><i style="background:#B79CE8"></i></div><h3>PLA</h3><p>Για μπρελόκ, διακοσμητικά και δώρα. Καθαρές λεπτομέρειες, πολλά χρώματα.</p></article>
+          <article class="material"><div class="sw-row"><i style="background:#F4EFE4"></i><i style="background:#2B2E36"></i></div><h3>PETG</h3><p>Πιο ανθεκτικό στη θερμότητα και την υγρασία. Για φωτιστικά και αντικείμενα χρήσης.</p></article>
+          <article class="material"><div class="sw-row"><i style="background:#16171B"></i><i style="background:#D2333A"></i></div><h3>TPU</h3><p>Ελαστικό. Για θήκες, λαβές και ό,τι πρέπει να λυγίζει χωρίς να σπάει.</p></article>
+          <article class="material"><div class="sw-row"><i style="background:#2B2E36"></i><i style="background:#D8C29E"></i></div><h3>ASA / ABS</h3><p>Για εξωτερικό χώρο και τεχνικά κομμάτια. Αντέχει τον ήλιο και τις θερμοκρασίες.</p></article>
+        </div>
+        <div class="btn-row" style="margin-top:48px">
+          <a class="btn btn--primary" href="services/3d-printing.html">Έχεις δικό σου αρχείο; Εκτύπωση κατά παραγγελία <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  // B2 panel
-  var panel = document.querySelector('.pair'), closeTimer = 0, current = null;
-  var pImg = panel.querySelector('.pair-item img'), pName = panel.querySelector('.pair-name');
-  var pPrice = panel.querySelector('.pair-price'), pAdd = panel.querySelector('.pair-add');
-  var pAdded = panel.querySelector('.pair-added');
-  function closePanel() { panel.classList.remove('open'); clearTimeout(closeTimer); log('pair closed'); }
-  function armClose() { clearTimeout(closeTimer); closeTimer = setTimeout(closePanel, 8000); }
-  function showPair(addedName) {
-    var name = pairs[addedName]; if (!name || !products[name]) return;
-    current = name;
-    pAdded.textContent = 'Προστέθηκε: ' + addedName;
-    pImg.src = products[name].img; pName.textContent = name; pPrice.textContent = products[name].price;
-    pAdd.textContent = 'Προσθήκη'; pAdd.disabled = false;
-    panel.classList.add('open'); armClose(); log('pair open ' + name);
-  }
-  panel.querySelector('.pair-x').addEventListener('click', closePanel);
-  panel.addEventListener('mouseenter', function () { clearTimeout(closeTimer); });
-  panel.addEventListener('mouseleave', armClose);
-  panel.addEventListener('focusin', function () { clearTimeout(closeTimer); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
-  pAdd.addEventListener('click', function () {
-    if (pAdd.disabled) return;
-    pAdd.disabled = true;
-    addToCart(pImg, pAdd, function () { pAdd.textContent = 'Μπήκε στο καλάθι'; pAdded.textContent = 'Προστέθηκε: ' + current; setTimeout(closePanel, 1500); });
-  });
+</main>
 
-  // product cards
-  document.querySelectorAll('.prod .cart').forEach(function (btn) {
-    btn.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      var card = btn.closest('.prod'), name = card.querySelector('.brand').textContent.trim();
-      addToCart(card.querySelector('img'), btn, function () { showPair(name); });
-    });
-  });
-  // R1 «Ξανά στο καλάθι»
-  document.querySelectorAll('.again-item').forEach(function (item) {
-    var btn = item.querySelector('.again-btn'), label = btn.innerHTML;
-    btn.setAttribute('aria-label', 'Ξανά στο καλάθι: ' + item.querySelector('b').textContent);
-    btn.addEventListener('click', function () {
-      addToCart(item.querySelector('img'), btn, function () {
-        btn.textContent = 'Μπήκε'; setTimeout(function () { btn.innerHTML = label; }, 1500);
-        showPair(item.dataset.name);
-      });
-    });
-  });
-})();
-</script>
-<!-- 3D product cards: product-3d.js. Three.js from jsDelivr. -->
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
-<script type="module" src="product-3d.js"></script>
+<!-- @footer consumer -->
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <p class="footer-statement">Οι ιδέες παίρνουν <span>μορφή.</span></p>
+        <a class="footer-business" href="./business/index.html">Είσαι επαγγελματίας; Λύσεις για επιχειρήσεις <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-cols">
+        <div><h2>Κατάστημα</h2><a href="./shop.html">Όλα τα προϊόντα</a><a href="./shop.html?category=personal">Ονόματα &amp; μπρελόκ</a><a href="./shop.html?category=home">Σπίτι &amp; δώρα</a><a href="./shop.html?category=lighting">Φωτισμός</a></div>
+        <div><h2>Δημιούργησε</h2><a href="./customizer.html">Στούντιο σχεδίασης</a><a href="./services/3d-printing.html">Εκτύπωση δικού σου αρχείου</a></div>
+        <div><h2>Το εργαστήριο</h2><a href="./index.html#scene-making">Πώς φτιάχνεται</a><a href="./community.html">Τα έργα μας</a><a href="./contact.html">Επικοινωνία</a></div>
+        <div><h2>Βοήθεια</h2><a href="./contact.html#faq">Συχνές ερωτήσεις</a><a href="./contact.html">Ζήτησε προσφορά</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-brand"><img src="./assets/img/logo-badge-96.webp" width="48" height="48" alt="" loading="lazy"> © 2026 3DPrintCraft · Πάτρα, Ελλάδα</span>
+      <span>Έκδοση επίδειξης · οι φόρμες δεν στέλνουν δεδομένα · χωρίς πληρωμές μέσω διαδικτύου</span>
+    </div>
+  </div>
+</footer>
+<div class="drawer-overlay" data-drawer-overlay></div>
+<aside class="drawer" data-drawer role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
+  <div class="drawer-head"><h2 id="drawer-title">Λίστα αιτήματος</h2><button class="icon-btn" type="button" data-drawer-close aria-label="Κλείσιμο λίστας">×</button></div>
+  <div class="drawer-items" data-drawer-items></div>
+  <div class="drawer-foot">
+    <a class="btn btn--primary" href="./contact.html?from=list" data-drawer-send>Στείλε τη λίστα για προσφορά <span class="arrow" aria-hidden="true">↗</span></a>
+    <p>Δεν γίνεται χρέωση. Σου απαντάμε με τιμή, χρόνο παράδοσης και μεταφορικά πριν από οποιαδήποτε πληρωμή.</p>
+  </div>
+</aside>
+<!-- /@footer -->
 </body>
 </html>
