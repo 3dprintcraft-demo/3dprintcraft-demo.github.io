@@ -192,8 +192,19 @@ ul { margin: 0; padding: 0; }
 .social-btn:hover, .social-btn:focus-visible { color: var(--cobalt); border-color: var(--cobalt); }
 .site-header--business .social-btn, .mobile-nav--business .social-btn { border-color: rgb(255 255 255 / .2); }
 .site-header--business .social-btn:hover { color: var(--cobalt-soft); border-color: var(--cobalt-soft); }
-.mobile-social { display: flex; gap: 8px; margin-top: var(--s2); }
-@media (min-width: 600px) { .header-social { display: inline-flex; } .mobile-social { display: none; } }
+/* Socials sit in the header on every width, beside the trolley (owner, 9 Dec; was 600px and up).
+   Buttons keep their 44px targets; on phones the brand name stacks to two lines and the small
+   «Στούντιο · Πάτρα» line drops, and below 360px only the round badge remains. */
+.header-social { display: inline-flex; }
+.mobile-social { display: none; }
+@media (max-width: 599px) {
+  .header-actions { gap: 4px; }
+  .brand { gap: 8px; }
+  .brand-name { font-size: 1rem; line-height: 1.05; }
+  .brand-name span { display: block; }
+  .brand-sub { display: none; }
+}
+@media (max-width: 359px) { .brand-name { display: none; } }
 
 /* Private / business switch: a quiet row under the header that scrolls away with the page. */
 .audience { position: relative; z-index: 2; padding-top: 12px; }
